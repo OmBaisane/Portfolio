@@ -17,12 +17,33 @@ type Project = {
   github: string;
   features: string[];
   featured?: boolean;
-  client?: boolean;
+  category: "featured" | "client" | "supporting";
 };
 
 const projects: Project[] = [
   {
+    title: "PokeDev AI",
+    category: "featured",
+    featured: true,
+    desc: "An AI-powered developer companion combining coding assistance, interactive challenges and a gamified learning experience.",
+    features: ["Next.js", "TypeScript", "MongoDB", "Groq AI"],
+    image: "/PokeDev-AI.png",
+    live: "https://poke-dev-ai.vercel.app",
+    github: "https://github.com/OmBaisane/PokeDev-AI",
+  },
+  {
+    title: "CodeSage AI",
+    category: "featured",
+    featured: true,
+    desc: "An AI-powered coding workspace designed to support code reviews, project workflows and developer productivity.",
+    features: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Groq AI"],
+    image: "/CodeSage-AI.png",
+    live: "https://code-sage-ai-psi.vercel.app",
+    github: "https://github.com/OmBaisane/CodeSage-AI",
+  },
+  {
     title: "DevPostify Nova",
+    category: "featured",
     featured: true,
     desc: "A developer-first publishing platform for sharing technical knowledge, articles and implementations, built with a decoupled Next.js and Express architecture.",
     features: ["Next.js", "TypeScript", "Express.js", "MongoDB", "JWT Auth"],
@@ -32,6 +53,7 @@ const projects: Project[] = [
   },
   {
     title: "NeoCart Nova",
+    category: "featured",
     featured: true,
     desc: "A full-stack e-commerce platform featuring secure authentication, product management, stock-aware checkout, order processing and an admin portal.",
     features: [
@@ -47,8 +69,7 @@ const projects: Project[] = [
   },
   {
     title: "Shiv Fashion Store",
-    featured: true,
-    client: true,
+    category: "client",
     desc: "A client-facing fashion e-commerce application with authentication, product management, order management, Cloudinary uploads and an admin dashboard.",
     features: [
       "React",
@@ -63,6 +84,7 @@ const projects: Project[] = [
   },
   {
     title: "TaskZen",
+    category: "supporting",
     desc: "A modern task management application focused on organizing daily work through a clean interface, task operations and filtering.",
     features: ["TypeScript", "CRUD", "Filtering", "Local Storage"],
     image: "/TaskZen.png",
@@ -71,6 +93,27 @@ const projects: Project[] = [
   },
 ];
 
+const sections = [
+  {
+    id: "featured",
+    label: "Featured Projects",
+    description:
+      "Selected full-stack and AI-powered applications showcasing my core development work.",
+  },
+  {
+    id: "client",
+    label: "Client Work",
+    description:
+      "A real-world project built to address a client's business requirements.",
+  },
+  {
+    id: "supporting",
+    label: "Supporting Projects",
+    description:
+      "Additional projects demonstrating practical development experience.",
+  },
+] as const;
+
 export default function Projects() {
   const shouldReduceMotion = useReducedMotion();
 
@@ -78,7 +121,7 @@ export default function Projects() {
     <section id="projects" className="relative px-6 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <div className="mb-10 sm:mb-12 text-center">
+          <div className="mb-10 text-center sm:mb-12">
             <span
               className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.25em]"
               style={{ color: "var(--accent)" }}
@@ -90,152 +133,182 @@ export default function Projects() {
               className="text-3xl font-bold tracking-tight sm:text-4xl"
               style={{ color: "var(--foreground)" }}
             >
-              Featured Projects
+              Projects & Experience
             </h2>
 
             <p
               className="mx-auto mt-4 max-w-xl text-sm leading-7 sm:text-base"
               style={{ color: "var(--muted)" }}
             >
-              A selection of applications and products I&apos;ve built while
-              exploring modern web development.
+              A collection of products, applications and practical development
+              work built through continuous learning and hands-on experience.
             </p>
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.title}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: shouldReduceMotion ? 0 : 0.55,
-                delay: shouldReduceMotion ? 0 : (index % 2) * 0.12,
-              }}
-              viewport={{ once: true, amount: 0.15 }}
-              whileHover={shouldReduceMotion ? undefined : { y: -5 }}
-              className="group overflow-hidden rounded-2xl border transition-colors duration-300"
-              style={{
-                background: "var(--surface)",
-                borderColor: "var(--border)",
-              }}
-            >
-              {/* Project preview */}
-              <div
-                className="relative overflow-hidden border-b"
-                style={{ borderColor: "var(--border)" }}
-              >
-                <Image
-                  src={project.image}
-                  alt={`${project.title} project preview`}
-                  width={1440}
-                  height={900}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="aspect-16/10 w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035]"
-                />
+        <div className="space-y-14">
+          {sections.map((section) => {
+            const sectionProjects = projects.filter(
+              (project) => project.category === section.id,
+            );
 
-                <div
-                  className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(11,13,25,0.35), transparent 55%)",
-                  }}
-                />
+            if (sectionProjects.length === 0) return null;
 
-                <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-                  {project.featured && (
-                    <span className="rounded-full border border-white/15 bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
-                      Featured
-                    </span>
-                  )}
+            return (
+              <div key={section.id}>
+                <Reveal>
+                  <div className="mb-6">
+                    <h3
+                      className="text-xl font-semibold tracking-tight sm:text-2xl"
+                      style={{ color: "var(--foreground)" }}
+                    >
+                      {section.label}
+                    </h3>
 
-                  {project.client && (
-                    <span className="rounded-full border border-white/15 bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
-                      Client Project
-                    </span>
-                  )}
-                </div>
-              </div>
+                    <p
+                      className="mt-2 text-sm leading-6"
+                      style={{ color: "var(--muted)" }}
+                    >
+                      {section.description}
+                    </p>
+                  </div>
+                </Reveal>
 
-              {/* Project details */}
-              <div className="p-6 sm:p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <h3
-                    className="text-xl font-semibold tracking-tight sm:text-2xl"
-                    style={{ color: "var(--foreground)" }}
-                  >
-                    {project.title}
-                  </h3>
-
-                  <ArrowUpRight
-                    size={21}
-                    className="shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                    style={{ color: "var(--accent)" }}
-                  />
-                </div>
-
-                <p
-                  className="mt-3 min-h-18 text-sm leading-7"
-                  style={{ color: "var(--muted)" }}
-                >
-                  {project.desc}
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.features.map((feature) => (
-                    <span
-                      key={feature}
-                      className="rounded-lg border px-3 py-1.5 text-xs font-medium"
+                <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
+                  {sectionProjects.map((project, index) => (
+                    <motion.article
+                      key={project.title}
+                      initial={
+                        shouldReduceMotion ? false : { opacity: 0, y: 28 }
+                      }
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: shouldReduceMotion ? 0 : 0.55,
+                        delay: shouldReduceMotion ? 0 : (index % 2) * 0.12,
+                      }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      whileHover={shouldReduceMotion ? undefined : { y: -5 }}
+                      className="group overflow-hidden rounded-2xl border transition-colors duration-300"
                       style={{
+                        background: "var(--surface)",
                         borderColor: "var(--border)",
-                        background: "var(--background)",
-                        color: "var(--muted)",
                       }}
                     >
-                      {feature}
-                    </span>
+                      <div
+                        className="relative overflow-hidden border-b"
+                        style={{ borderColor: "var(--border)" }}
+                      >
+                        <Image
+                          src={project.image}
+                          alt={`${project.title} project preview`}
+                          width={1440}
+                          height={900}
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="aspect-16/10 w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035]"
+                        />
+
+                        <div
+                          className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                          style={{
+                            background:
+                              "linear-gradient(to top, rgba(11,13,25,0.35), transparent 55%)",
+                          }}
+                        />
+
+                        {project.featured && (
+                          <div className="absolute left-4 top-4">
+                            <span className="rounded-full border border-white/15 bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
+                              Featured
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="p-6 sm:p-7">
+                        <div className="flex items-start justify-between gap-4">
+                          <h4
+                            className="text-xl font-semibold tracking-tight sm:text-2xl"
+                            style={{ color: "var(--foreground)" }}
+                          >
+                            {project.title}
+                          </h4>
+
+                          <ArrowUpRight
+                            size={21}
+                            className="shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                            style={{ color: "var(--accent)" }}
+                          />
+                        </div>
+
+                        <p
+                          className="mt-3 min-h-18 text-sm leading-7"
+                          style={{ color: "var(--muted)" }}
+                        >
+                          {project.desc}
+                        </p>
+
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          {project.features.map((feature) => (
+                            <span
+                              key={feature}
+                              className="rounded-lg border px-3 py-1.5 text-xs font-medium"
+                              style={{
+                                borderColor: "var(--border)",
+                                background: "var(--background)",
+                                color: "var(--muted)",
+                              }}
+                            >
+                              {feature}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div
+                          className="mt-7 flex flex-wrap items-center gap-5 border-t pt-5"
+                          style={{ borderColor: "var(--border)" }}
+                        >
+                          <a
+                            href={project.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary)"
+                            style={{ color: "var(--foreground)" }}
+                          >
+                            <ArrowSquareOut
+                              size={16}
+                              weight="regular"
+                              aria-hidden="true"
+                            />
+                            Live Demo
+                          </a>
+
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary)"
+                            style={{ color: "var(--muted)" }}
+                          >
+                            <GithubLogo
+                              size={18}
+                              weight="fill"
+                              aria-hidden="true"
+                            />
+                            GitHub
+                          </a>
+                        </div>
+                      </div>
+                    </motion.article>
                   ))}
                 </div>
-
-                <div
-                  className="mt-7 flex flex-wrap items-center gap-5 border-t pt-5"
-                  style={{ borderColor: "var(--border)" }}
-                >
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary)"
-                    style={{ color: "var(--foreground)" }}
-                  >
-                    <ArrowSquareOut
-                      size={16}
-                      weight="regular"
-                      aria-hidden="true"
-                    />
-                    Live Demo
-                  </a>
-
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary)"
-                    style={{ color: "var(--muted)" }}
-                  >
-                    <GithubLogo size={18} weight="fill" aria-hidden="true" />
-                    GitHub
-                  </a>
-                </div>
               </div>
-            </motion.article>
-          ))}
+            );
+          })}
         </div>
       </div>
 
       <div
-        className="mx-auto mt-8 sm:mt-10 h-px max-w-6xl"
+        className="mx-auto mt-10 h-px max-w-6xl"
         style={{
           background:
             "linear-gradient(to right, transparent, var(--border), transparent)",
