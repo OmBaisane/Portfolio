@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
@@ -31,7 +32,6 @@ const projects: Project[] = [
     live: "https://dev-postify-nova.vercel.app",
     github: "https://github.com/OmBaisane/DevPostify-Nova",
   },
-
   {
     title: "NeoCart Nova",
     featured: true,
@@ -48,7 +48,6 @@ const projects: Project[] = [
     live: "https://neo-cart-nova.vercel.app",
     github: "https://github.com/OmBaisane/NeoCart-Nova",
   },
-
   {
     title: "Shiv Fashion Store",
     featured: true,
@@ -64,7 +63,6 @@ const projects: Project[] = [
     live: "https://shiv-fashion-store.vercel.app/",
     github: "https://github.com/OmBaisane/shiv-fashion-store",
   },
-
   {
     title: "TaskZen",
     desc: "A modern task manager with filtering, persistence and clean UI/UX.",
@@ -99,9 +97,9 @@ export default function Projects() {
           }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {projects.map((project, i) => (
+          {projects.map((project) => (
             <motion.div
-              key={i}
+              key={project.title}
               variants={{
                 hidden: { opacity: 0, y: 40 },
                 visible: { opacity: 1, y: 0 },
@@ -114,9 +112,12 @@ export default function Projects() {
                   : "border-gray-800 hover:border-gray-500"
               }`}
             >
-              <img
+              <Image
                 src={project.image}
-                alt={project.title}
+                alt={`${project.title} project preview`}
+                width={1200}
+                height={675}
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="w-full h-48 object-cover rounded-xl mb-4 border border-gray-800"
               />
 
@@ -139,9 +140,9 @@ export default function Projects() {
               <p className="text-gray-300 mt-3">{project.desc}</p>
 
               <div className="flex flex-wrap gap-2 mt-4">
-                {project.features.map((feature, index) => (
+                {project.features.map((feature) => (
                   <span
-                    key={index}
+                    key={feature}
                     className="text-xs px-3 py-1 rounded-full border border-gray-700 text-gray-300"
                   >
                     {feature}
@@ -154,20 +155,18 @@ export default function Projects() {
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="px-4 py-2 bg-white text-black rounded-lg transition-all duration-300 hover:scale-105"
                 >
-                  <button className="px-4 py-2 bg-white text-black rounded-lg transition-all duration-300 hover:scale-105">
-                    Live
-                  </button>
+                  Live
                 </a>
 
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="px-4 py-2 border border-gray-600 rounded-lg hover:border-gray-400 transition"
                 >
-                  <button className="px-4 py-2 border border-gray-600 rounded-lg hover:border-gray-400 transition">
-                    Code
-                  </button>
+                  Code
                 </a>
               </div>
             </motion.div>

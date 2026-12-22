@@ -20,7 +20,7 @@ export default function Contact() {
           viewport={{ once: true }}
           className="text-gray-300 mb-8"
         >
-          I'm currently open to internships, freelance projects and
+          I&apos;m currently open to internships, freelance projects and
           frontend/full-stack development opportunities. Feel free to reach out.
         </motion.p>
 
@@ -28,21 +28,23 @@ export default function Contact() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
+          viewport={{ once: true }}
           className="flex justify-center gap-4 flex-wrap"
         >
-          <a href="mailto:ombaisane29@gmail.com">
-            <button className="px-6 py-3 bg-white text-black rounded-xl hover:scale-105 transition">
-              Email Me
-            </button>
+          <a
+            href="mailto:ombaisane29@gmail.com"
+            className="px-6 py-3 bg-white text-black rounded-xl hover:scale-105 transition"
+          >
+            Email Me
           </a>
 
           <a
             href="https://www.linkedin.com/in/om-baisane-b96625346"
             target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 border border-gray-600 rounded-xl hover:border-gray-400 transition"
           >
-            <button className="px-6 py-3 border border-gray-600 rounded-xl hover:border-gray-400 transition">
-              LinkedIn
-            </button>
+            LinkedIn
           </a>
         </motion.div>
       </div>

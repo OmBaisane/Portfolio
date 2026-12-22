@@ -18,20 +18,20 @@ export default function About() {
           viewport={{ once: true }}
           className="text-gray-300 leading-relaxed"
         >
-          I'm a Full-Stack JavaScript Developer focused on building modern,
+          I&apos;m a Full-Stack JavaScript Developer focused on building modern,
           scalable and user-friendly web applications with React, Next.js,
           TypeScript and MongoDB.
           <br />
           <br />
-          I've developed real-world projects ranging from task management
+          I&apos;ve developed real-world projects ranging from task management
           applications to full-stack social platforms and client-facing
           e-commerce solutions, with a strong focus on clean architecture,
           performance and user experience.
           <br />
           <br />
-          Currently, I'm advancing my expertise in full-stack development while
-          building production-ready applications and preparing for professional
-          software engineering opportunities.
+          Currently, I&apos;m advancing my expertise in full-stack development
+          while building production-ready applications and preparing for
+          professional software engineering opportunities.
         </motion.p>
       </div>
 

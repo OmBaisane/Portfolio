@@ -2,32 +2,51 @@ import "./globals.css";
 import type { Metadata } from "next";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import { Geist, Inter } from "next/font/google";
 import ScrollProgress from "./components/ScrollProgress";
+import { ThemeProvider } from "./components/ThemeProvider";
+
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Om Baisane | Full-Stack JavaScript Developer",
+  title: "Om Baisane | Full-Stack & AI Developer",
   description:
-    "Portfolio of Om Baisane. Building modern web applications using React, Next.js, TypeScript, Node.js and MongoDB.",
+    "Portfolio of Om Baisane — Full-Stack & AI Developer. Building modern web applications and AI-powered products.",
 
   keywords: [
     "Om Baisane",
-    "Frontend Developer",
     "Full Stack Developer",
-    "React Developer",
-    "Next.js Developer",
+    "AI Developer",
+    "React",
+    "Next.js",
     "TypeScript",
-    "MongoDB",
     "Node.js",
-    "Portfolio",
+    "MongoDB",
   ],
 
   authors: [{ name: "Om Baisane" }],
 
   openGraph: {
-    title: "Om Baisane | Full-Stack JavaScript Developer",
+    title: "Om Baisane | Full-Stack & AI Developer",
     description:
-      "Building modern, scalable and user-friendly web applications.",
+      "Build. Innovate. Create. Explore my projects and developer journey.",
     url: "https://portfolio-nine-phi-ry8fa70ws1.vercel.app",
     siteName: "Om Baisane Portfolio",
     type: "website",
@@ -35,33 +54,34 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Om Baisane | Full-Stack JavaScript Developer",
-    description:
-      "Building modern, scalable and user-friendly web applications.",
+    title: "Om Baisane | Full-Stack & AI Developer",
+    description: "Build. Innovate. Create.",
   },
 };
 
-const geist = Geist({
-  subsets: ["latin"],
-});
-const inter = Inter({
-  subsets: ["latin"],
-});
-
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} bg-black text-white antialiased`}>
-        <ScrollProgress />
-        <Navbar />
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`
+          ${spaceGrotesk.variable}
+          ${inter.variable}
+          ${jetBrainsMono.variable}
+          antialiased
+        `}
+      >
+        <ThemeProvider>
+          <ScrollProgress />
+          <Navbar />
 
-        {children}
+          {children}
 
-        <Footer />
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
