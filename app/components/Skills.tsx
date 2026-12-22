@@ -1,58 +1,86 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Reveal from "./Reveal";
 
 const skills = [
   {
     title: "Frontend",
+    number: "01",
     items: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
   },
   {
     title: "Backend",
+    number: "02",
     items: ["Node.js", "Express.js", "MongoDB", "JWT"],
   },
   {
     title: "Tools",
+    number: "03",
     items: ["Git", "GitHub", "Vercel", "Cloudinary"],
   },
 ];
 
 export default function Skills() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section id="skills" className="pt-20 pb-16 px-6">
-      <div className="max-w-5xl mx-auto text-center">
+    <section id="skills" className="px-6 py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl">
         <Reveal>
-          <h2 className="text-3xl font-bold mb-10 tracking-tight">Skills</h2>
+          <div className="mb-12 text-center">
+            <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-(--accent)">
+              What I work with
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-(--foreground) sm:text-4xl">
+              Skills & Technologies
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-(--muted) sm:text-base">
+              Technologies and tools I use to build modern web applications.
+            </p>
+          </div>
         </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {skills.map((group, i) => (
+        <div className="grid gap-5 md:grid-cols-3">
+          {skills.map((group, index) => (
             <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 40 }}
+              key={group.title}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="p-6 rounded-2xl border border-gray-800 hover:border-gray-500 transition"
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.5,
+                delay: shouldReduceMotion ? 0 : index * 0.1,
+              }}
+              viewport={{ once: true, amount: 0.2 }}
+              className="group rounded-2xl border border-(--border) bg-(--surface) p-7 transition-colors duration-300 hover:border-(--accent)/50"
             >
-              <h3 className="text-lg font-semibold mb-4">{group.title}</h3>
+              <div className="mb-7 flex items-center justify-between">
+                <h3 className="text-xl font-semibold text-(--foreground)">
+                  {group.title}
+                </h3>
+                <span className="font-mono text-sm text-(--accent)">
+                  {group.number}
+                </span>
+              </div>
 
-              <div className="flex flex-wrap justify-center gap-2">
-                {group.items.map((skill, idx) => (
+              <div className="flex flex-wrap gap-2.5">
+                {group.items.map((skill) => (
                   <span
-                    key={idx}
-                    className="text-sm px-3 py-1 border border-gray-700 rounded-full text-gray-300"
+                    key={skill}
+                    className="rounded-full border border-(--border) bg-(--background) px-3.5 py-2 text-sm text-(--muted) transition-colors duration-200 hover:border-(--accent)/60 hover:text-(--foreground)"
                   >
                     {skill}
                   </span>
                 ))}
               </div>
+
+              <div className="mt-8 h-px w-full bg-(--border) transition-colors duration-300 group-hover:bg-(--accent)/40" />
             </motion.div>
           ))}
         </div>
       </div>
-      <div className="h-px bg-linear-to-r from-transparent via-gray-700 to-transparent mt-16 mb-0" />
+
+      <div className="mx-auto mt-8 sm:mt-10 h-px max-w-6xl bg-linear-to-r from-transparent via-(--border) to-transparent" />
     </section>
   );
 }

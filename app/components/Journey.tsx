@@ -1,0 +1,108 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import Reveal from "./Reveal";
+
+const achievements = [
+  { value: "293", label: "Deployments" },
+  { value: "15", label: "Projects Created" },
+  { value: "Top 12%", label: "Vercel Deployers" },
+  { value: "48", label: "Days Deployed" },
+  { value: "7 Days", label: "Longest Deployment Streak" },
+  { value: "59,063", label: "Requests Served" },
+  { value: "306.5 MB", label: "Data Served" },
+  { value: "88", label: "Deployments in October" },
+];
+
+export default function Journey() {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <section id="journey" className="px-6 py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <div className="mb-12 text-center">
+            <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-(--accent)">
+              Progress & Milestones
+            </p>
+
+            <h2 className="text-3xl font-bold tracking-tight text-(--foreground) sm:text-4xl">
+              Developer Journey
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-(--muted) sm:text-base">
+              Every project, deployment and experiment is part of the journey of
+              becoming a better developer.
+            </p>
+          </div>
+        </Reveal>
+
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6 }}
+          viewport={{ once: true, amount: 0.15 }}
+          className="relative overflow-hidden rounded-3xl border border-(--border) bg-(--surface) p-6 sm:p-9 md:p-12"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-(--accent) opacity-[0.08] blur-3xl"
+          />
+
+          <div className="relative">
+            <div className="flex flex-col justify-between gap-5 border-b border-(--border) pb-7 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--accent)">
+                  Annual Achievement
+                </p>
+
+                <h3 className="mt-2 text-2xl font-bold text-(--foreground) sm:text-3xl">
+                  Vercel Wrapped 2026
+                </h3>
+
+                <p className="mt-2 text-sm text-(--muted)">
+                  January 1 – November 30, 2026 (UTC)
+                </p>
+              </div>
+
+              <span className="w-fit rounded-full border border-(--border) bg-(--background) px-4 py-2 text-xs font-medium text-(--accent)">
+                2026 Highlights
+              </span>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+              {achievements.map((achievement, index) => (
+                <motion.div
+                  key={achievement.label}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.4,
+                    delay: shouldReduceMotion ? 0 : index * 0.06,
+                  }}
+                  viewport={{ once: true }}
+                  className="rounded-2xl border border-(--border) bg-(--background) p-4 transition-colors duration-300 hover:border-(--accent)/50 sm:p-5"
+                >
+                  <p className="text-xl font-bold tracking-tight text-(--foreground) sm:text-2xl">
+                    {achievement.value}
+                  </p>
+
+                  <p className="mt-2 text-xs leading-5 text-(--muted) sm:text-sm">
+                    {achievement.label}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+
+            <p className="mt-7 text-xs leading-6 text-(--muted)">
+              A snapshot of deployment and project activity during the reporting
+              period.
+            </p>
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="mx-auto mt-8 sm:mt-10 h-px max-w-6xl bg-linear-to-r from-transparent via-(--border) to-transparent" />
+    </section>
+  );
+}

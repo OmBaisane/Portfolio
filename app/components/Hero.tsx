@@ -1,116 +1,210 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  GithubLogo,
+  LinkedinLogo,
+} from "@phosphor-icons/react";
 
 export default function Hero() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const reveal = (delay = 0) => ({
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: shouldReduceMotion ? 0 : 0.65,
+      delay: shouldReduceMotion ? 0 : delay,
+      ease: "easeOut" as const,
+    },
+  });
+
   return (
-    <section className="pt-32 pb-20 flex flex-col justify-center items-center text-center px-6 bg-linear-to-b from-black to-zinc-900">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="mb-4 px-4 py-2 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-sm"
+    <section
+      id="home"
+      className="relative isolate flex min-h-[90vh] items-center overflow-hidden px-6 pb-20 pt-32"
+    >
+      {/* Aurora background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        ● Open to Internship Opportunities
-      </motion.div>
+        <div
+          className="absolute -right-40 -top-40 h-120 w-120 rounded-full blur-[120px]"
+          style={{ background: "var(--primary)", opacity: 0.16 }}
+        />
+        <div
+          className="absolute -bottom-48 left-0 h-100 w-100 rounded-full blur-[120px]"
+          style={{ background: "var(--secondary)", opacity: 0.12 }}
+        />
+      </div>
 
-      {/* Name */}
-      <motion.h1
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="text-4xl md:text-6xl font-bold tracking-tight"
-      >
-        Om Baisane
-      </motion.h1>
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 md:grid-cols-[1.2fr_0.8fr] md:gap-10">
+        {/* Introduction */}
+        <div className="order-2 text-center md:order-1 md:text-left">
+          <motion.div
+            {...reveal(0.1)}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm"
+            style={{
+              borderColor: "var(--border)",
+              background: "var(--surface)",
+              color: "var(--muted)",
+            }}
+          >
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ background: "var(--accent)" }}
+            />
+            Full-Stack & AI Developer
+          </motion.div>
 
-      {/* Role */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="mt-4 text-gray-300 text-lg md:text-xl"
-      >
-        Frontend Developer building modern web experiences with React, Next.js
-        and TypeScript.
-      </motion.p>
+          <motion.h1
+            {...reveal(0.2)}
+            className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-7xl"
+            style={{ color: "var(--foreground)" }}
+          >
+            Hi, I&apos;m Om.
+            <span
+              className="mt-2 block"
+              style={{
+                background:
+                  "linear-gradient(100deg, var(--primary), var(--secondary), var(--accent))",
+                backgroundClip: "text",
+                WebkitBackgroundClip: "text",
+                color: "transparent",
+              }}
+            >
+              I build digital experiences.
+            </span>
+          </motion.h1>
 
-      {/* Tagline */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4 }}
-        className="mt-3 text-gray-500 max-w-xl"
-      >
-        Focused on creating responsive, high-performance web applications and
-        growing into full-stack MERN development through real-world projects and
-        client work.
-      </motion.p>
+          <motion.p
+            {...reveal(0.3)}
+            className="mx-auto mt-6 max-w-xl text-base leading-8 sm:text-lg md:mx-0"
+            style={{ color: "var(--muted)" }}
+          >
+            I&apos;m a developer passionate about building modern web
+            applications and AI-powered solutions. I enjoy turning ideas into
+            useful, intuitive and reliable digital products.
+          </motion.p>
 
-      {/* CTA Buttons */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="flex gap-4 mt-8"
-      >
-        <a href="#projects">
-          <button className="px-6 py-3 bg-white text-black rounded-xl transition-all duration-300 hover:scale-105">
-            View Projects
-          </button>
-        </a>
+          <motion.div
+            {...reveal(0.4)}
+            className="mt-9 flex flex-wrap justify-center gap-4 md:justify-start"
+          >
+            <Link
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-xl px-6 py-3 font-medium transition-transform hover:-translate-y-1"
+              style={{
+                background: "var(--primary)",
+                color: "#ffffff",
+              }}
+            >
+              Explore Projects
+              <ArrowUpRight size={18} />
+            </Link>
 
-        <a href="/resume.pdf" target="_blank">
-          <button className="px-6 py-3 border border-gray-600 rounded-xl text-white hover:border-gray-400 transition">
-            Download Resume
-          </button>
-        </a>
-      </motion.div>
+            <Link
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-xl border px-6 py-3 font-medium transition-colors hover:border-(--primary)"
+              style={{
+                borderColor: "var(--border)",
+                color: "var(--foreground)",
+                background: "var(--surface)",
+              }}
+            >
+              Let&apos;s Connect
+              <ArrowDown size={17} />
+            </Link>
+          </motion.div>
 
-      {/* Social Links */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-        className="flex gap-6 mt-6 text-sm text-gray-400"
-      >
-        <a
-          href="https://github.com/OmBaisane"
-          target="_blank"
-          className="hover:text-white transition"
+          <motion.div
+            {...reveal(0.5)}
+            className="mt-9 flex items-center justify-center gap-6 md:justify-start"
+          >
+            <a
+              href="https://github.com/OmBaisane"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-(--primary)"
+              style={{ color: "var(--muted)" }}
+            >
+              <GithubLogo size={19} weight="fill" aria-hidden="true" />
+              GitHub
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/om-baisane-b96625346"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-(--primary)"
+              style={{ color: "var(--muted)" }}
+            >
+              <LinkedinLogo size={19} weight="fill" aria-hidden="true" />
+              LinkedIn
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Profile portrait */}
+        <motion.div
+          initial={
+            shouldReduceMotion ? false : { opacity: 0, scale: 0.95, y: 20 }
+          }
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.8,
+            delay: shouldReduceMotion ? 0 : 0.2,
+          }}
+          className="order-1 mx-auto w-full max-w-85 md:order-2 md:max-w-105"
         >
-          GitHub
-        </a>
+          <div
+            className="relative rounded-4xl p-px"
+            style={{
+              background:
+                "linear-gradient(145deg, var(--primary), var(--secondary), transparent 75%)",
+            }}
+          >
+            <div
+              className="relative overflow-hidden rounded-4xl border"
+              style={{
+                borderColor: "var(--border)",
+                background: "var(--surface)",
+              }}
+            >
+              <Image
+                src="/images/om-baisane-portrait.webp"
+                alt="Om Baisane - Full-Stack and AI Developer"
+                width={900}
+                height={1100}
+                priority
+                sizes="(max-width: 768px) 85vw, 420px"
+                className="aspect-4/5 w-full object-cover"
+              />
 
-        <a
-          href="https://www.linkedin.com/in/om-baisane-b96625346"
-          target="_blank"
-          className="hover:text-white transition"
-        >
-          LinkedIn
-        </a>
-      </motion.div>
+              <div
+                className="absolute inset-x-0 bottom-0 h-1/3"
+                style={{
+                  background:
+                    "linear-gradient(to top, rgba(11,13,25,0.45), transparent)",
+                }}
+              />
+            </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="grid grid-cols-3 gap-8 mt-12 text-center"
-      >
-        <div>
-          <h3 className="text-2xl font-bold">3+</h3>
-          <p className="text-gray-500 text-sm">Projects Built</p>
-        </div>
-
-        <div>
-          <h3 className="text-2xl font-bold">1</h3>
-          <p className="text-gray-500 text-sm">Client Project</p>
-        </div>
-
-        <div>
-          <h3 className="text-2xl font-bold">10+</h3>
-          <p className="text-gray-500 text-sm">Technologies</p>
-        </div>
-      </motion.div>
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-4 -right-4 -z-10 h-32 w-32 rounded-full blur-3xl"
+              style={{ background: "var(--secondary)", opacity: 0.3 }}
+            />
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }
