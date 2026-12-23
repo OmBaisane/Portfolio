@@ -76,7 +76,7 @@ export default function Navbar() {
             className="text-xl font-bold tracking-tight text-(--foreground)"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Om<span className="text-(--secondary)">.</span>
+            Om<span className="text-(--secondary)">Baisane</span>
           </a>
 
           <div className="hidden items-center gap-7 md:flex">
