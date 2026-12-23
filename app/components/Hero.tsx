@@ -10,6 +10,9 @@ import {
   LinkedinLogo,
 } from "@phosphor-icons/react";
 
+const focusStyles =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--accent)]";
+
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
@@ -98,7 +101,7 @@ export default function Hero() {
           >
             <Link
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl px-6 py-3 font-medium transition-transform hover:-translate-y-1"
+              className={`inline-flex items-center gap-2 rounded-xl px-6 py-3 font-medium transition-transform hover:-translate-y-1 motion-reduce:transition-none motion-reduce:transform-none ${focusStyles}`}
               style={{
                 background: "var(--primary)",
                 color: "#ffffff",
@@ -110,7 +113,7 @@ export default function Hero() {
 
             <Link
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border px-6 py-3 font-medium transition-colors hover:border-(--primary)"
+              className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3 font-medium transition-colors hover:border-(--primary) ${focusStyles}`}
               style={{
                 borderColor: "var(--border)",
                 color: "var(--foreground)",
@@ -130,7 +133,7 @@ export default function Hero() {
               href="https://github.com/OmBaisane"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-(--primary)"
+              className={`inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-(--primary) ${focusStyles}`}
               style={{ color: "var(--muted)" }}
             >
               <GithubLogo size={19} weight="fill" aria-hidden="true" />
@@ -142,7 +145,7 @@ export default function Hero() {
               href="https://www.linkedin.com/in/om-baisane-b96625346"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-(--primary)"
+              className={`inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-(--primary) ${focusStyles}`}
               style={{ color: "var(--muted)" }}
             >
               <LinkedinLogo size={19} weight="fill" aria-hidden="true" />

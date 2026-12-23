@@ -1,14 +1,22 @@
 "use client";
 
-import { motion, useScroll } from "framer-motion";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
 
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <motion.div
-      className="w-full fixed top-0 left-0 h-0.5 bg-white z-9999 origin-left"
-      style={{ scaleX: scrollYProgress, transformOrigin: "0%" }}
+      aria-hidden="true"
+      className="fixed left-0 top-0 z-9999 h-0.5 w-full origin-left bg-(--primary)"
+      style={{
+        scaleX: scrollYProgress,
+        transformOrigin: "0%",
+      }}
+      transition={
+        shouldReduceMotion ? { duration: 0 } : { duration: 0.1, ease: "linear" }
+      }
     />
   );
 }

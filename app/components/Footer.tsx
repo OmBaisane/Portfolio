@@ -24,6 +24,9 @@ const socialLinks = [
   },
 ];
 
+const focusStyles =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--accent)]";
+
 export default function Footer() {
   return (
     <footer className="border-t border-(--border) px-6 py-10">
@@ -31,9 +34,9 @@ export default function Footer() {
         <div className="text-center sm:text-left">
           <a
             href="#home"
-            className="text-lg font-bold tracking-tight text-(--foreground)"
+            className={`text-lg font-bold tracking-tight text-(--foreground) ${focusStyles}`}
           >
-            Om<span className="text-(--secondary)">.</span>
+            Om<span className="text-(--secondary)">Baisane</span>
           </a>
 
           <p className="mt-2 text-xs text-(--muted)">
@@ -52,7 +55,7 @@ export default function Footer() {
                   ? undefined
                   : "noopener noreferrer"
               }
-              className="text-sm text-(--muted) transition-colors hover:text-(--accent)"
+              className={`text-sm text-(--muted) transition-colors hover:text-(--accent) ${focusStyles}`}
             >
               <span className="inline-flex items-center gap-2">
                 <link.icon

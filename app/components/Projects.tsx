@@ -121,8 +121,12 @@ const sections = [
   },
 ] as const;
 
+const focusStyles =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]";
+
 export default function Projects() {
   const shouldReduceMotion = useReducedMotion();
+
   const [activeFilter, setActiveFilter] = useState<
     "all" | "featured" | "client" | "supporting"
   >("all");
@@ -173,7 +177,7 @@ export default function Projects() {
                 type="button"
                 onClick={() => setActiveFilter(filter.id)}
                 aria-pressed={isActive}
-                className="rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors"
+                className={`rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors motion-reduce:transition-none ${focusStyles}`}
                 style={{
                   borderColor: isActive ? "var(--primary)" : "var(--border)",
                   background: isActive ? "var(--primary)" : "var(--surface)",
@@ -233,7 +237,7 @@ export default function Projects() {
                         }}
                         viewport={{ once: true, amount: 0.15 }}
                         whileHover={shouldReduceMotion ? undefined : { y: -5 }}
-                        className="group overflow-hidden rounded-2xl border transition-colors duration-300"
+                        className="group overflow-hidden rounded-2xl border transition-colors duration-300 motion-reduce:transition-none"
                         style={{
                           background: "var(--surface)",
                           borderColor: "var(--border)",
@@ -249,11 +253,11 @@ export default function Projects() {
                             width={1440}
                             height={900}
                             sizes="(max-width: 768px) 100vw, 50vw"
-                            className="aspect-16/10 w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035]"
+                            className="aspect-16/10 w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
                           />
 
                           <div
-                            className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                            className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
                             style={{
                               background:
                                 "linear-gradient(to top, rgba(11,13,25,0.35), transparent 55%)",
@@ -280,8 +284,9 @@ export default function Projects() {
 
                             <ArrowUpRight
                               size={21}
-                              className="shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                              className="shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
                               style={{ color: "var(--accent)" }}
+                              aria-hidden="true"
                             />
                           </div>
 
@@ -316,7 +321,7 @@ export default function Projects() {
                               href={project.live}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary)"
+                              className={`inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary) ${focusStyles}`}
                               style={{ color: "var(--foreground)" }}
                             >
                               <ArrowSquareOut
@@ -331,7 +336,7 @@ export default function Projects() {
                               href={project.github}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary)"
+                              className={`inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary) ${focusStyles}`}
                               style={{ color: "var(--muted)" }}
                             >
                               <GithubLogo
@@ -345,7 +350,7 @@ export default function Projects() {
                             {project.slug && (
                               <Link
                                 href={`/projects/${project.slug}`}
-                                className="text-sm font-semibold transition-colors hover:text-(--primary)"
+                                className={`text-sm font-semibold transition-colors hover:text-(--primary) ${focusStyles}`}
                                 style={{ color: "var(--accent)" }}
                               >
                                 Case Study →

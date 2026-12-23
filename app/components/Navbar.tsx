@@ -1,7 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import type { KeyboardEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 
 import {
@@ -13,33 +16,82 @@ import {
   ArrowUpRight,
 } from "@phosphor-icons/react";
 
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "About", href: "#about" },
-  { label: "Journey", href: "#journey" },
-  { label: "Contact", href: "#contact" },
+const sectionLinks = [
+  { label: "Home", href: "/#home", searchLabel: "Home section" },
+  { label: "Projects", href: "/#projects", searchLabel: "Projects section" },
+  { label: "Skills", href: "/#skills", searchLabel: "Skills section" },
+  { label: "About", href: "/#about", searchLabel: "About section" },
+  { label: "Journey", href: "/#journey", searchLabel: "Journey section" },
+  { label: "Contact", href: "/#contact", searchLabel: "Contact section" },
 ];
 
+const pageLinks = [
+  { label: "About Page", href: "/about", searchLabel: "About page" },
+  { label: "Contact Page", href: "/contact", searchLabel: "Contact page" },
+  { label: "Resume Page", href: "/resume", searchLabel: "Resume page" },
+];
+
+const focusStyles =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--accent)]";
+
 export default function Navbar() {
+  const router = useRouter();
   const { theme, toggleTheme } = useTheme();
+  const shouldReduceMotion = useReducedMotion();
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
   const closeOverlays = useCallback(() => {
     setMenuOpen(false);
     setPaletteOpen(false);
     setSearch("");
+    setSelectedIndex(0);
   }, []);
 
+  const openPalette = useCallback(() => {
+    setMenuOpen(false);
+    setSearch("");
+    setSelectedIndex(0);
+    setPaletteOpen(true);
+  }, []);
+
+  const allLinks = useMemo(
+    () => [
+      ...sectionLinks.map((link) => ({
+        ...link,
+        type: "Section",
+      })),
+      ...pageLinks.map((link) => ({
+        ...link,
+        type: "Page",
+      })),
+    ],
+    [],
+  );
+
+  const filteredLinks = allLinks.filter((link) => {
+    const query = search.trim().toLowerCase();
+
+    return (
+      link.label.toLowerCase().includes(query) ||
+      link.searchLabel.toLowerCase().includes(query)
+    );
+  });
+
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setMenuOpen(false);
-        setPaletteOpen((open) => !open);
+
+        if (paletteOpen) {
+          closeOverlays();
+        } else {
+          openPalette();
+        }
+        return;
       }
 
       if (event.key === "Escape") {
@@ -50,18 +102,53 @@ export default function Navbar() {
     window.addEventListener("keydown", handleKeyDown);
 
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [closeOverlays]);
+  }, [closeOverlays, openPalette, paletteOpen]);
 
-  const filteredLinks = navLinks.filter((link) =>
-    link.label.toLowerCase().includes(search.toLowerCase()),
-  );
+  const handleSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+
+      setSelectedIndex((current) =>
+        filteredLinks.length === 0 ? 0 : (current + 1) % filteredLinks.length,
+      );
+    }
+
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+
+      setSelectedIndex((current) =>
+        filteredLinks.length === 0
+          ? 0
+          : (current - 1 + filteredLinks.length) % filteredLinks.length,
+      );
+    }
+
+    if (event.key === "Enter") {
+      event.preventDefault();
+
+      const selectedLink = filteredLinks[selectedIndex];
+
+      if (selectedLink) {
+        closeOverlays();
+        router.push(selectedLink.href);
+      }
+    }
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setSelectedIndex(0);
+  };
 
   return (
     <>
       <motion.nav
-        initial={{ y: -30, opacity: 0 }}
+        initial={shouldReduceMotion ? false : { y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5 }}
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.4,
+          ease: "easeOut",
+        }}
         className="fixed left-0 top-0 z-50 w-full border-b backdrop-blur-xl"
         style={{
           background: "color-mix(in srgb, var(--background) 85%, transparent)",
@@ -69,37 +156,38 @@ export default function Navbar() {
         }}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-          <a
-            href="#home"
+          <Link
+            href="/#home"
             onClick={closeOverlays}
             aria-label="Om Baisane - Home"
-            className="text-xl font-bold tracking-tight text-(--foreground)"
+            className={`text-xl font-bold tracking-tight text-(--foreground) ${focusStyles}`}
             style={{ fontFamily: "var(--font-heading)" }}
           >
             Om<span className="text-(--secondary)">Baisane</span>
-          </a>
+          </Link>
 
+          {/* Desktop navigation */}
           <div className="hidden items-center gap-7 md:flex">
-            {navLinks.slice(1).map((item) => (
-              <a
+            {sectionLinks.slice(1).map((item) => (
+              <Link
                 key={item.label}
                 href={item.href}
-                className="text-sm text-(--muted) transition-colors hover:text-(--foreground)"
+                className={`text-sm text-(--muted) transition-colors hover:text-(--foreground) ${focusStyles}`}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setPaletteOpen(true)}
+              onClick={openPalette}
               aria-label="Open command palette"
               title="Command palette (Ctrl+K)"
-              className="hidden h-10 items-center gap-2 rounded-full border border-(--border) bg-(--surface) px-3 text-sm text-(--muted) transition-colors hover:text-(--foreground) sm:flex"
+              className={`hidden h-10 items-center gap-2 rounded-full border border-(--border) bg-(--surface) px-3 text-sm text-(--muted) transition-colors hover:text-(--foreground) sm:flex ${focusStyles}`}
             >
-              <MagnifyingGlass size={17} weight="regular" aria-hidden="true" />
+              <MagnifyingGlass size={17} aria-hidden="true" />
               <span>Search</span>
               <kbd className="rounded border border-(--border) px-1.5 py-0.5 text-xs">
                 Ctrl K
@@ -111,12 +199,12 @@ export default function Navbar() {
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
               title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-(--border) bg-(--surface) text-(--accent) transition-transform hover:scale-105"
+              className={`flex h-10 w-10 items-center justify-center rounded-full border border-(--border) bg-(--surface) text-(--accent) transition-transform hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none ${focusStyles}`}
             >
               {theme === "dark" ? (
-                <Sun size={18} weight="regular" aria-hidden="true" />
+                <Sun size={18} aria-hidden="true" />
               ) : (
-                <Moon size={18} weight="regular" aria-hidden="true" />
+                <Moon size={18} aria-hidden="true" />
               )}
             </button>
 
@@ -127,39 +215,53 @@ export default function Navbar() {
                 menuOpen ? "Close navigation menu" : "Open navigation menu"
               }
               aria-expanded={menuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-(--border) bg-(--surface) text-(--foreground) md:hidden"
+              className={`flex h-10 w-10 items-center justify-center rounded-full border border-(--border) bg-(--surface) text-(--foreground) md:hidden ${focusStyles}`}
             >
-              <span className="text-xl" aria-hidden="true">
-                {menuOpen ? (
-                  <X size={21} weight="regular" aria-hidden="true" />
-                ) : (
-                  <List size={21} weight="regular" aria-hidden="true" />
-                )}
-              </span>
+              {menuOpen ? (
+                <X size={21} aria-hidden="true" />
+              ) : (
+                <List size={21} aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
 
+        {/* Mobile navigation */}
         {menuOpen && (
           <div className="border-t border-(--border) bg-(--background) px-6 py-4 md:hidden">
             <div className="mx-auto flex max-w-7xl flex-col gap-1">
-              {navLinks.map((item) => (
-                <a
+              {sectionLinks.map((item) => (
+                <Link
                   key={item.label}
                   href={item.href}
                   onClick={closeOverlays}
-                  className="rounded-xl px-4 py-3 text-sm text-(--muted) transition-colors hover:bg-(--surface) hover:text-(--foreground)"
+                  className={`rounded-xl px-4 py-3 text-sm text-(--muted) transition-colors hover:bg-(--surface) hover:text-(--foreground) ${focusStyles}`}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
+
+              <div className="my-2 border-t border-(--border)" />
+
+              <p className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-(--muted)">
+                Pages
+              </p>
+
+              {pageLinks.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={closeOverlays}
+                  className={`rounded-xl px-4 py-3 text-sm text-(--muted) transition-colors hover:bg-(--surface) hover:text-(--foreground) ${focusStyles}`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+
               <button
                 type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setPaletteOpen(true);
-                }}
-                className="mt-2 rounded-xl border border-(--border) px-4 py-3 text-left text-sm text-(--accent)"
+                onClick={openPalette}
+                className={`mt-2 rounded-xl border border-(--border) px-4 py-3 text-left text-sm text-(--accent) ${focusStyles}`}
               >
                 Open Command Palette · Ctrl K
               </button>
@@ -168,11 +270,14 @@ export default function Navbar() {
         )}
       </motion.nav>
 
+      {/* Command Palette */}
       {paletteOpen && (
         <div
           className="fixed inset-0 z-60 flex items-start justify-center bg-black/60 px-4 pt-[15vh] backdrop-blur-sm"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeOverlays();
+            if (event.target === event.currentTarget) {
+              closeOverlays();
+            }
           }}
         >
           <div
@@ -188,44 +293,64 @@ export default function Navbar() {
               >
                 Navigate to
               </h2>
+
               <input
                 autoFocus
                 type="text"
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search sections..."
-                aria-label="Search navigation sections"
+                onChange={(event) => handleSearchChange(event.target.value)}
+                onKeyDown={handleSearchKeyDown}
+                placeholder="Search sections or pages..."
+                aria-label="Search navigation sections and pages"
+                aria-controls="command-palette-results"
+                aria-activedescendant={
+                  filteredLinks[selectedIndex]
+                    ? `command-result-${selectedIndex}`
+                    : undefined
+                }
                 className="w-full rounded-xl border border-(--border) bg-(--background) px-4 py-3 text-sm text-(--foreground) outline-none placeholder:text-(--muted) focus:border-(--accent)"
               />
             </div>
 
-            <div className="max-h-64 overflow-y-auto p-2">
+            <div
+              id="command-palette-results"
+              className="max-h-80 overflow-y-auto p-2"
+            >
               {filteredLinks.length > 0 ? (
-                filteredLinks.map((link) => (
-                  <a
-                    key={link.label}
+                filteredLinks.map((link, index) => (
+                  <Link
+                    id={`command-result-${index}`}
+                    key={link.href}
                     href={link.href}
+                    onMouseEnter={() => setSelectedIndex(index)}
                     onClick={closeOverlays}
-                    className="block rounded-xl px-4 py-3 text-sm text-(--muted) transition-colors hover:bg-(--background) hover:text-(--foreground)"
+                    aria-current={selectedIndex === index ? "true" : undefined}
+                    className={`block rounded-xl px-4 py-3 text-sm transition-colors ${
+                      selectedIndex === index
+                        ? "bg-(--background) text-(--foreground)"
+                        : "text-(--muted) hover:bg-(--background) hover:text-(--foreground)"
+                    } ${focusStyles}`}
                   >
-                    {link.label}
-                    <ArrowUpRight
-                      size={16}
-                      weight="regular"
-                      className="float-right text-(--accent)"
-                      aria-hidden="true"
-                    />
-                  </a>
+                    <span>{link.searchLabel}</span>
+                    <span className="float-right text-xs text-(--muted)">
+                      {link.type}
+                      <ArrowUpRight
+                        size={16}
+                        className="ml-2 inline text-(--accent)"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
                 ))
               ) : (
                 <p className="px-4 py-6 text-center text-sm text-(--muted)">
-                  No matching sections found.
+                  No matching sections or pages found.
                 </p>
               )}
             </div>
 
             <div className="border-t border-(--border) px-4 py-3 text-xs text-(--muted)">
-              ESC to close
+              ↑ ↓ Navigate · Enter Select · ESC Close
             </div>
           </div>
         </div>
