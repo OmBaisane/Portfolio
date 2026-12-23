@@ -179,9 +179,13 @@ export default function Projects() {
                 aria-pressed={isActive}
                 className={`rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors motion-reduce:transition-none ${focusStyles}`}
                 style={{
-                  borderColor: isActive ? "var(--primary)" : "var(--border)",
-                  background: isActive ? "var(--primary)" : "var(--surface)",
-                  color: isActive ? "#ffffff" : "var(--muted)",
+                  borderColor: isActive
+                    ? "color-mix(in srgb, var(--primary) 85%, black)"
+                    : "var(--border)",
+                  background: isActive
+                    ? "color-mix(in srgb, var(--primary) 85%, black)"
+                    : "var(--surface)",
+                  color: isActive ? "#ffffff" : "var(--foreground)",
                 }}
               >
                 {filter.label}
@@ -252,7 +256,7 @@ export default function Projects() {
                             alt={`${project.title} project preview`}
                             width={1440}
                             height={900}
-                            sizes="(max-width: 768px) 100vw, 50vw"
+                            sizes="(max-width: 768px) calc(100vw - 3rem), (max-width: 1152px) calc(50vw - 1rem), 552px"
                             className="aspect-16/10 w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
                           />
 

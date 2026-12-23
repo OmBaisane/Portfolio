@@ -157,10 +157,8 @@ export default function Hero() {
 
         {/* Profile portrait */}
         <motion.div
-          initial={
-            shouldReduceMotion ? false : { opacity: 0, scale: 0.95, y: 20 }
-          }
-          animate={{ opacity: 1, scale: 1, y: 0 }}
+          initial={shouldReduceMotion ? false : { scale: 0.98 }}
+          animate={{ scale: 1 }}
           transition={{
             duration: shouldReduceMotion ? 0 : 0.8,
             delay: shouldReduceMotion ? 0 : 0.2,
@@ -186,7 +184,8 @@ export default function Hero() {
                 alt="Om Baisane - Full-Stack and AI Developer"
                 width={900}
                 height={1100}
-                priority
+                preload
+                fetchPriority="high"
                 sizes="(max-width: 768px) 85vw, 420px"
                 className="aspect-4/5 w-full object-cover"
               />

@@ -25,8 +25,16 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = "https://portfolio-nine-phi-ry8fa70ws1.vercel.app";
+
 export const metadata: Metadata = {
-  title: "Om Baisane | Full-Stack & AI Developer",
+  metadataBase: new URL(siteUrl),
+
+  title: {
+    default: "Om Baisane | Full-Stack & AI Developer",
+    template: "%s | Om Baisane",
+  },
+
   description:
     "Portfolio of Om Baisane — Full-Stack & AI Developer. Building modern web applications and AI-powered products.",
 
@@ -34,6 +42,8 @@ export const metadata: Metadata = {
     "Om Baisane",
     "Full Stack Developer",
     "AI Developer",
+    "Frontend Developer",
+    "Backend Developer",
     "React",
     "Next.js",
     "TypeScript",
@@ -42,13 +52,19 @@ export const metadata: Metadata = {
   ],
 
   authors: [{ name: "Om Baisane" }],
+  creator: "Om Baisane",
+
+  alternates: {
+    canonical: "/",
+  },
 
   openGraph: {
     title: "Om Baisane | Full-Stack & AI Developer",
     description:
       "Build. Innovate. Create. Explore my projects and developer journey.",
-    url: "https://portfolio-nine-phi-ry8fa70ws1.vercel.app",
+    url: siteUrl,
     siteName: "Om Baisane Portfolio",
+    locale: "en_US",
     type: "website",
   },
 
@@ -56,6 +72,15 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Om Baisane | Full-Stack & AI Developer",
     description: "Build. Innovate. Create.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
 };
 
@@ -77,9 +102,7 @@ export default function RootLayout({
         <ThemeProvider>
           <ScrollProgress />
           <Navbar />
-
           {children}
-
           <Footer />
         </ThemeProvider>
       </body>
