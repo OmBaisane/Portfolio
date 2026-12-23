@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowSquareOut,
@@ -18,11 +20,13 @@ type Project = {
   features: string[];
   featured?: boolean;
   category: "featured" | "client" | "supporting";
+  slug?: string;
 };
 
 const projects: Project[] = [
   {
     title: "PokeDev AI",
+    slug: "pokedev-ai",
     category: "featured",
     featured: true,
     desc: "An AI-powered developer companion combining coding assistance, interactive challenges and a gamified learning experience.",
@@ -33,6 +37,7 @@ const projects: Project[] = [
   },
   {
     title: "CodeSage AI",
+    slug: "codesage-ai",
     category: "featured",
     featured: true,
     desc: "An AI-powered coding workspace designed to support code reviews, project workflows and developer productivity.",
@@ -43,6 +48,7 @@ const projects: Project[] = [
   },
   {
     title: "DevPostify Nova",
+    slug: "devpostify-nova",
     category: "featured",
     featured: true,
     desc: "A developer-first publishing platform for sharing technical knowledge, articles and implementations, built with a decoupled Next.js and Express architecture.",
@@ -53,6 +59,7 @@ const projects: Project[] = [
   },
   {
     title: "NeoCart Nova",
+    slug: "neocart-nova",
     category: "featured",
     featured: true,
     desc: "A full-stack e-commerce platform featuring secure authentication, product management, stock-aware checkout, order processing and an admin portal.",
@@ -116,6 +123,16 @@ const sections = [
 
 export default function Projects() {
   const shouldReduceMotion = useReducedMotion();
+  const [activeFilter, setActiveFilter] = useState<
+    "all" | "featured" | "client" | "supporting"
+  >("all");
+
+  const filters = [
+    { id: "all", label: "All Projects" },
+    { id: "featured", label: "Featured" },
+    { id: "client", label: "Client Work" },
+    { id: "supporting", label: "Supporting" },
+  ] as const;
 
   return (
     <section id="projects" className="relative px-6 py-16 sm:py-20">
@@ -146,164 +163,202 @@ export default function Projects() {
           </div>
         </Reveal>
 
-        <div className="space-y-14">
-          {sections.map((section) => {
-            const sectionProjects = projects.filter(
-              (project) => project.category === section.id,
-            );
-
-            if (sectionProjects.length === 0) return null;
+        <div className="mb-10 flex flex-wrap justify-center gap-3">
+          {filters.map((filter) => {
+            const isActive = activeFilter === filter.id;
 
             return (
-              <div key={section.id}>
-                <Reveal>
-                  <div className="mb-6">
-                    <h3
-                      className="text-xl font-semibold tracking-tight sm:text-2xl"
-                      style={{ color: "var(--foreground)" }}
-                    >
-                      {section.label}
-                    </h3>
-
-                    <p
-                      className="mt-2 text-sm leading-6"
-                      style={{ color: "var(--muted)" }}
-                    >
-                      {section.description}
-                    </p>
-                  </div>
-                </Reveal>
-
-                <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
-                  {sectionProjects.map((project, index) => (
-                    <motion.article
-                      key={project.title}
-                      initial={
-                        shouldReduceMotion ? false : { opacity: 0, y: 28 }
-                      }
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: shouldReduceMotion ? 0 : 0.55,
-                        delay: shouldReduceMotion ? 0 : (index % 2) * 0.12,
-                      }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      whileHover={shouldReduceMotion ? undefined : { y: -5 }}
-                      className="group overflow-hidden rounded-2xl border transition-colors duration-300"
-                      style={{
-                        background: "var(--surface)",
-                        borderColor: "var(--border)",
-                      }}
-                    >
-                      <div
-                        className="relative overflow-hidden border-b"
-                        style={{ borderColor: "var(--border)" }}
-                      >
-                        <Image
-                          src={project.image}
-                          alt={`${project.title} project preview`}
-                          width={1440}
-                          height={900}
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                          className="aspect-16/10 w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035]"
-                        />
-
-                        <div
-                          className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                          style={{
-                            background:
-                              "linear-gradient(to top, rgba(11,13,25,0.35), transparent 55%)",
-                          }}
-                        />
-
-                        {project.featured && (
-                          <div className="absolute left-4 top-4">
-                            <span className="rounded-full border border-white/15 bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
-                              Featured
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="p-6 sm:p-7">
-                        <div className="flex items-start justify-between gap-4">
-                          <h4
-                            className="text-xl font-semibold tracking-tight sm:text-2xl"
-                            style={{ color: "var(--foreground)" }}
-                          >
-                            {project.title}
-                          </h4>
-
-                          <ArrowUpRight
-                            size={21}
-                            className="shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                            style={{ color: "var(--accent)" }}
-                          />
-                        </div>
-
-                        <p
-                          className="mt-3 min-h-18 text-sm leading-7"
-                          style={{ color: "var(--muted)" }}
-                        >
-                          {project.desc}
-                        </p>
-
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {project.features.map((feature) => (
-                            <span
-                              key={feature}
-                              className="rounded-lg border px-3 py-1.5 text-xs font-medium"
-                              style={{
-                                borderColor: "var(--border)",
-                                background: "var(--background)",
-                                color: "var(--muted)",
-                              }}
-                            >
-                              {feature}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div
-                          className="mt-7 flex flex-wrap items-center gap-5 border-t pt-5"
-                          style={{ borderColor: "var(--border)" }}
-                        >
-                          <a
-                            href={project.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary)"
-                            style={{ color: "var(--foreground)" }}
-                          >
-                            <ArrowSquareOut
-                              size={16}
-                              weight="regular"
-                              aria-hidden="true"
-                            />
-                            Live Demo
-                          </a>
-
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary)"
-                            style={{ color: "var(--muted)" }}
-                          >
-                            <GithubLogo
-                              size={18}
-                              weight="fill"
-                              aria-hidden="true"
-                            />
-                            GitHub
-                          </a>
-                        </div>
-                      </div>
-                    </motion.article>
-                  ))}
-                </div>
-              </div>
+              <button
+                key={filter.id}
+                type="button"
+                onClick={() => setActiveFilter(filter.id)}
+                aria-pressed={isActive}
+                className="rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors"
+                style={{
+                  borderColor: isActive ? "var(--primary)" : "var(--border)",
+                  background: isActive ? "var(--primary)" : "var(--surface)",
+                  color: isActive ? "#ffffff" : "var(--muted)",
+                }}
+              >
+                {filter.label}
+              </button>
             );
           })}
+        </div>
+
+        <div className="space-y-14">
+          {sections
+            .filter(
+              (section) =>
+                activeFilter === "all" || section.id === activeFilter,
+            )
+            .map((section) => {
+              const sectionProjects = projects.filter(
+                (project) => project.category === section.id,
+              );
+
+              if (sectionProjects.length === 0) return null;
+
+              return (
+                <div key={section.id}>
+                  <Reveal>
+                    <div className="mb-6">
+                      <h3
+                        className="text-xl font-semibold tracking-tight sm:text-2xl"
+                        style={{ color: "var(--foreground)" }}
+                      >
+                        {section.label}
+                      </h3>
+
+                      <p
+                        className="mt-2 text-sm leading-6"
+                        style={{ color: "var(--muted)" }}
+                      >
+                        {section.description}
+                      </p>
+                    </div>
+                  </Reveal>
+
+                  <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
+                    {sectionProjects.map((project, index) => (
+                      <motion.article
+                        key={project.title}
+                        initial={
+                          shouldReduceMotion ? false : { opacity: 0, y: 28 }
+                        }
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: shouldReduceMotion ? 0 : 0.55,
+                          delay: shouldReduceMotion ? 0 : (index % 2) * 0.12,
+                        }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        whileHover={shouldReduceMotion ? undefined : { y: -5 }}
+                        className="group overflow-hidden rounded-2xl border transition-colors duration-300"
+                        style={{
+                          background: "var(--surface)",
+                          borderColor: "var(--border)",
+                        }}
+                      >
+                        <div
+                          className="relative overflow-hidden border-b"
+                          style={{ borderColor: "var(--border)" }}
+                        >
+                          <Image
+                            src={project.image}
+                            alt={`${project.title} project preview`}
+                            width={1440}
+                            height={900}
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="aspect-16/10 w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035]"
+                          />
+
+                          <div
+                            className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                            style={{
+                              background:
+                                "linear-gradient(to top, rgba(11,13,25,0.35), transparent 55%)",
+                            }}
+                          />
+
+                          {project.featured && (
+                            <div className="absolute left-4 top-4">
+                              <span className="rounded-full border border-white/15 bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
+                                Featured
+                              </span>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="p-6 sm:p-7">
+                          <div className="flex items-start justify-between gap-4">
+                            <h4
+                              className="text-xl font-semibold tracking-tight sm:text-2xl"
+                              style={{ color: "var(--foreground)" }}
+                            >
+                              {project.title}
+                            </h4>
+
+                            <ArrowUpRight
+                              size={21}
+                              className="shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                              style={{ color: "var(--accent)" }}
+                            />
+                          </div>
+
+                          <p
+                            className="mt-3 min-h-18 text-sm leading-7"
+                            style={{ color: "var(--muted)" }}
+                          >
+                            {project.desc}
+                          </p>
+
+                          <div className="mt-5 flex flex-wrap gap-2">
+                            {project.features.map((feature) => (
+                              <span
+                                key={feature}
+                                className="rounded-lg border px-3 py-1.5 text-xs font-medium"
+                                style={{
+                                  borderColor: "var(--border)",
+                                  background: "var(--background)",
+                                  color: "var(--muted)",
+                                }}
+                              >
+                                {feature}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div
+                            className="mt-7 flex flex-wrap items-center gap-5 border-t pt-5"
+                            style={{ borderColor: "var(--border)" }}
+                          >
+                            <a
+                              href={project.live}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary)"
+                              style={{ color: "var(--foreground)" }}
+                            >
+                              <ArrowSquareOut
+                                size={16}
+                                weight="regular"
+                                aria-hidden="true"
+                              />
+                              Live Demo
+                            </a>
+
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-(--primary)"
+                              style={{ color: "var(--muted)" }}
+                            >
+                              <GithubLogo
+                                size={18}
+                                weight="fill"
+                                aria-hidden="true"
+                              />
+                              GitHub
+                            </a>
+
+                            {project.slug && (
+                              <Link
+                                href={`/projects/${project.slug}`}
+                                className="text-sm font-semibold transition-colors hover:text-(--primary)"
+                                style={{ color: "var(--accent)" }}
+                              >
+                                Case Study →
+                              </Link>
+                            )}
+                          </div>
+                        </div>
+                      </motion.article>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
         </div>
       </div>
 
