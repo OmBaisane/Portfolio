@@ -1,117 +1,157 @@
-# 🌐 Om Baisane | Full Stack Developer Portfolio
+# Aurora Nexus — Om Baisane
 
-A modern, responsive, and interactive portfolio website showcasing my projects, technical skills, and full-stack development journey.
+**Build. Innovate. Create.**
 
-## 🚀 Live Demo
+A modern, responsive personal portfolio built to showcase my work, technical skills, development journey, and projects across full-stack and AI-powered development.
 
-🔗 https://portfolio-nine-phi-ry8fa70ws1.vercel.app
+**Live Website:** https://portfolio-nine-phi-ry8fa70ws1.vercel.app
 
----
-
-## ✨ Features
-
-- Modern and responsive UI
-- Smooth scrolling navigation
-- Dark & Light mode
-- Interactive animations with Framer Motion
-- Project showcase
-- Skills section
-- Resume download
-- Contact form
-- Mobile-friendly design
+**Developer:** Om Baisane
 
 ---
 
-## 🛠️ Tech Stack
+## Overview
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Framer Motion
+Aurora Nexus is my personal developer portfolio, designed with a modern visual identity, interactive experiences, and a responsive layout.
 
----
+It brings together my featured projects, technical skills, professional journey, resume, and contact information in one place.
 
-## 📂 Folder Structure
+## Features
+
+- Responsive design for mobile, tablet, and desktop.
+- Dark and light theme support.
+- Interactive navigation and command palette.
+- Animated section reveals and subtle motion effects.
+- Project showcase with category filtering.
+- Dedicated dynamic project case-study pages.
+- About, Contact, and Resume pages.
+- Resume PDF access.
+- Keyboard-accessible interactions and visible focus states.
+- Reduced-motion support.
+- SEO metadata, sitemap, and robots configuration.
+- Custom favicon and portfolio branding.
+- Custom error and not-found pages.
+
+## Tech Stack
+
+| Technology     | Purpose                                 |
+| -------------- | --------------------------------------- |
+| Next.js 16     | React framework and application routing |
+| React 19       | UI development                          |
+| TypeScript     | Type safety                             |
+| Tailwind CSS 4 | Styling foundation                      |
+| Framer Motion  | Animations and interactions             |
+| Phosphor Icons | Interface icons                         |
+
+## Project Structure
 
 ```text
 Portfolio/
 ├── app/
-├── components/
+│   ├── about/
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── About.tsx
+│   │   ├── Contact.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Hero.tsx
+│   │   ├── Journey.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── Projects.tsx
+│   │   ├── ResumeActions.tsx
+│   │   ├── Reveal.tsx
+│   │   ├── ScrollProgress.tsx
+│   │   ├── Skills.tsx
+│   │   └── ThemeProvider.tsx
+│   ├── contact/
+│   │   └── page.tsx
+│   ├── projects/
+│   │   └── [slug]/
+│   │       └── page.tsx
+│   ├── resume/
+│   │   └── page.tsx
+│   ├── error.tsx
+│   ├── global-error.tsx
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── not-found.tsx
+│   ├── page.tsx
+│   ├── robots.ts
+│   └── sitemap.ts
 ├── public/
-├── styles/
-├── lib/
-├── types/
-└── ...
+│   ├── images/
+│   ├── favicon.ico
+│   ├── resume.pdf
+│   └── project images
+├── AGENTS.md
+├── package.json
+└── README.md
 ```
 
----
+## Getting Started
 
-## ⚙️ Installation
+### Prerequisites
 
-Clone the repository
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/OmBaisane/Portfolio.git
 ```
 
-Navigate to the project
+Navigate into the project:
 
 ```bash
 cd Portfolio
 ```
 
-Install dependencies
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-Run the development server
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Open:
+Open the application:
 
-```
+```text
 http://localhost:3000
 ```
 
----
+## Available Scripts
 
-## 🚀 Deployment
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the development server |
+| `npm run build` | Create a production build    |
+| `npm run start` | Start the production server  |
+| `npm run lint`  | Run ESLint                   |
 
-Deployed on **Vercel**
+## Deployment
 
----
+The portfolio is deployed using **Vercel**.
 
-## 📄 Resume
+Production URL:
 
-My latest resume is available directly from the portfolio website.
+https://portfolio-nine-phi-ry8fa70ws1.vercel.app
 
----
+## Contact
 
-## 📫 Contact
-
-- Portfolio: https://portfolio-nine-phi-ry8fa70ws1.vercel.app
-- GitHub: https://github.com/OmBaisane
-- LinkedIn: https://www.linkedin.com/in/om-baisane
-- Email: ombaisane29@gmail.com
-
----
-
-## 🔮 Future Improvements
-
-- Blog section
-- Project search & filtering
-- Internationalization (i18n)
-- More case studies
-- Performance optimizations
+- **Portfolio:** https://portfolio-nine-phi-ry8fa70ws1.vercel.app
+- **GitHub:** https://github.com/OmBaisane
+- **LinkedIn:** https://www.linkedin.com/in/om-baisane
+- **Email:** ombaisane29@gmail.com
 
 ---
 
-## 📄 License
-
-This project is licensed under the MIT License.
+Built with curiosity, consistency, and a passion for creating meaningful digital experiences.

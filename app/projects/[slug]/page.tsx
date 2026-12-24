@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import PortfolioIcon from "@/app/components/PortfolioIcon";
 
 const caseStudies = {
   "pokedev-ai": {
@@ -59,6 +60,9 @@ const caseStudies = {
 
 type ProjectSlug = keyof typeof caseStudies;
 
+const focusStyles =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--accent)]";
+
 export function generateStaticParams() {
   return Object.keys(caseStudies).map((slug) => ({ slug }));
 }
@@ -81,10 +85,11 @@ export default async function ProjectCaseStudy({
       <div className="mx-auto max-w-5xl">
         <Link
           href="/#projects"
-          className="inline-flex items-center text-sm font-medium transition-colors hover:text-(--primary)"
+          className={`inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-(--primary) ${focusStyles}`}
           style={{ color: "var(--muted)" }}
         >
-          ← Back to Projects
+          <PortfolioIcon name="arrow-left" size={17} />
+          Back to Projects
         </Link>
 
         <header className="mt-10">
@@ -158,24 +163,27 @@ export default async function ProjectCaseStudy({
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-xl px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-85"
+            className={`inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 ${focusStyles}`}
             style={{ background: "var(--primary)" }}
           >
-            View Live Project ↗
+            View Live Project
+            <PortfolioIcon name="arrow-up-right" size={18} />
           </a>
 
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-xl border px-6 py-3 text-sm font-semibold transition-colors hover:border-(--primary)"
+            className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3 text-sm font-semibold transition-colors hover:border-(--primary) ${focusStyles}`}
             style={{
               borderColor: "var(--border)",
               color: "var(--foreground)",
               background: "var(--surface)",
             }}
           >
-            View Source Code ↗
+            <PortfolioIcon name="github-logo" size={18} weight="fill" />
+            View Source Code
+            <PortfolioIcon name="arrow-up-right" size={16} />
           </a>
         </div>
       </div>

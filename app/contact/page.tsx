@@ -1,16 +1,104 @@
+import Link from "next/link";
 import type { Metadata } from "next";
-import Contact from "../components/Contact";
 
 export const metadata: Metadata = {
   title: "Contact | Om Baisane",
   description:
-    "Get in touch with Om Baisane for freelance projects, collaborations and software development opportunities.",
+    "Get in touch with Om Baisane for professional opportunities, collaborations and software development roles.",
 };
+
+const contactMethods = [
+  {
+    title: "Email",
+    description:
+      "For job opportunities, interview discussions and professional communication.",
+    value: "ombaisane29@gmail.com",
+    href: "mailto:ombaisane29@gmail.com",
+    external: false,
+  },
+  {
+    title: "LinkedIn",
+    description:
+      "Connect with me professionally and explore my development journey.",
+    value: "Connect on LinkedIn",
+    href: "https://www.linkedin.com/in/om-baisane-b96625346",
+    external: true,
+  },
+  {
+    title: "GitHub",
+    description: "Explore my projects, repositories and development work.",
+    value: "Visit GitHub Profile",
+    href: "https://github.com/OmBaisane",
+    external: true,
+  },
+];
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen pt-20">
-      <Contact />
+    <main className="min-h-screen px-5 pb-20 pt-32 sm:px-8">
+      <div className="mx-auto max-w-4xl">
+        <Link
+          href="/"
+          className="mb-10 inline-flex items-center text-sm font-medium text-(--muted) transition-colors hover:text-(--accent) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+        >
+          <span aria-hidden="true" className="mr-2">
+            ←
+          </span>
+          Back to Portfolio
+        </Link>
+
+        <header className="mb-12">
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-(--accent)">
+            Contact
+          </p>
+
+          <h1 className="text-4xl font-bold tracking-tight text-(--foreground) sm:text-5xl">
+            Let&apos;s Start a Conversation
+          </h1>
+
+          <p className="mt-5 max-w-2xl leading-8 text-(--muted) sm:text-lg">
+            I&apos;m open to entry-level frontend and full-stack development
+            opportunities, internships and professional collaborations. Feel
+            free to reach out through any of the channels below.
+          </p>
+        </header>
+
+        <section aria-label="Contact methods" className="grid gap-5">
+          {contactMethods.map((method) => (
+            <article
+              key={method.title}
+              className="rounded-2xl border border-(--border) bg-(--surface) p-6 transition-colors hover:border-(--accent)"
+            >
+              <h2 className="text-lg font-semibold text-(--foreground)">
+                {method.title}
+              </h2>
+
+              <p className="mt-2 leading-7 text-(--muted)">
+                {method.description}
+              </p>
+
+              <a
+                href={method.href}
+                target={method.external ? "_blank" : undefined}
+                rel={method.external ? "noopener noreferrer" : undefined}
+                className="mt-4 inline-flex items-center text-sm font-semibold text-(--accent) transition-colors hover:text-(--primary) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+              >
+                {method.value}
+                <span aria-hidden="true" className="ml-2">
+                  ↗
+                </span>
+              </a>
+            </article>
+          ))}
+        </section>
+
+        <div className="mt-12 border-t border-(--border) pt-7">
+          <p className="text-sm leading-7 text-(--muted)">
+            Thank you for visiting my portfolio. I look forward to connecting
+            with you.
+          </p>
+        </div>
+      </div>
     </main>
   );
 }
