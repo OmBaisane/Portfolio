@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import PortfolioIcon from "@/app/components/PortfolioIcon";
 
 export const metadata: Metadata = {
   title: "Contact | Om Baisane",
@@ -15,6 +16,7 @@ const contactMethods = [
     value: "ombaisane29@gmail.com",
     href: "mailto:ombaisane29@gmail.com",
     external: false,
+    icon: "envelope-simple",
   },
   {
     title: "LinkedIn",
@@ -23,6 +25,7 @@ const contactMethods = [
     value: "Connect on LinkedIn",
     href: "https://www.linkedin.com/in/om-baisane-b96625346",
     external: true,
+    icon: "linkedin-logo",
   },
   {
     title: "GitHub",
@@ -30,8 +33,9 @@ const contactMethods = [
     value: "Visit GitHub Profile",
     href: "https://github.com/OmBaisane",
     external: true,
+    icon: "github-logo",
   },
-];
+] as const;
 
 export default function ContactPage() {
   return (
@@ -39,11 +43,9 @@ export default function ContactPage() {
       <div className="mx-auto max-w-4xl">
         <Link
           href="/"
-          className="mb-10 inline-flex items-center text-sm font-medium text-(--muted) transition-colors hover:text-(--accent) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+          className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-(--muted) transition-colors hover:text-(--accent) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
         >
-          <span aria-hidden="true" className="mr-2">
-            ←
-          </span>
+          <PortfolioIcon name="arrow-left" size={17} />
           Back to Portfolio
         </Link>
 
@@ -69,11 +71,21 @@ export default function ContactPage() {
               key={method.title}
               className="rounded-2xl border border-(--border) bg-(--surface) p-6 transition-colors hover:border-(--accent)"
             >
-              <h2 className="text-lg font-semibold text-(--foreground)">
-                {method.title}
-              </h2>
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-(--border) bg-(--background) text-(--accent)">
+                  <PortfolioIcon
+                    name={method.icon}
+                    size={23}
+                    weight="regular"
+                  />
+                </div>
 
-              <p className="mt-2 leading-7 text-(--muted)">
+                <h2 className="text-lg font-semibold text-(--foreground)">
+                  {method.title}
+                </h2>
+              </div>
+
+              <p className="mt-4 leading-7 text-(--muted)">
                 {method.description}
               </p>
 
@@ -81,12 +93,10 @@ export default function ContactPage() {
                 href={method.href}
                 target={method.external ? "_blank" : undefined}
                 rel={method.external ? "noopener noreferrer" : undefined}
-                className="mt-4 inline-flex items-center text-sm font-semibold text-(--accent) transition-colors hover:text-(--primary) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-(--accent) transition-colors hover:text-(--primary) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
               >
                 {method.value}
-                <span aria-hidden="true" className="ml-2">
-                  ↗
-                </span>
+                <PortfolioIcon name="arrow-up-right" size={16} />
               </a>
             </article>
           ))}

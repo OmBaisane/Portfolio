@@ -14,6 +14,7 @@ import {
   List,
   X,
   ArrowUpRight,
+  FilePdf,
 } from "@phosphor-icons/react";
 
 const sectionLinks = [
@@ -28,11 +29,11 @@ const sectionLinks = [
 const pageLinks = [
   { label: "About Page", href: "/about", searchLabel: "About page" },
   { label: "Contact Page", href: "/contact", searchLabel: "Contact page" },
-  { label: "Resume Page", href: "/resume", searchLabel: "Resume page" },
+  { label: "Resume", href: "/resume", searchLabel: "Resume page" },
 ];
 
 const focusStyles =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--accent)]";
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)";
 
 export default function Navbar() {
   const router = useRouter();
@@ -180,6 +181,15 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
+            {/* Visible Resume CTA */}
+            <Link
+              href="/resume"
+              className={`inline-flex items-center gap-2 rounded-xl border border-(--primary) bg-(--primary) px-3 py-2 text-sm font-medium text-white shadow-md shadow-(--primary)/15 transition-all hover:brightness-110 ${focusStyles}`}
+            >
+              <FilePdf size={17} weight="regular" aria-hidden="true" />
+              Resume
+            </Link>
+
             <button
               type="button"
               onClick={openPalette}

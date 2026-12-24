@@ -14,6 +14,12 @@ const achievements = [
   { value: "88", label: "Deployments in October" },
 ];
 
+const githubRepositories = [
+  "NeoCart Nova",
+  "DevPostify Nova",
+  "Shiv Fashion Store",
+];
+
 export default function Journey() {
   const shouldReduceMotion = useReducedMotion();
 
@@ -37,72 +43,162 @@ export default function Journey() {
           </div>
         </Reveal>
 
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.6 }}
-          viewport={{ once: true, amount: 0.15 }}
-          className="relative overflow-hidden rounded-3xl border border-(--border) bg-(--surface) p-6 sm:p-9 md:p-12"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-(--accent) opacity-[0.08] blur-3xl"
-          />
+        <div className="space-y-6">
+          {/* Vercel Wrapped */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.6 }}
+            viewport={{ once: true, amount: 0.15 }}
+            className="relative overflow-hidden rounded-3xl border border-(--border) bg-(--surface) p-6 sm:p-9 md:p-12"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-(--accent) opacity-[0.08] blur-3xl"
+            />
 
-          <div className="relative">
-            <div className="flex flex-col justify-between gap-5 border-b border-(--border) pb-7 sm:flex-row sm:items-center">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--accent)">
-                  Annual Achievement
-                </p>
+            <div className="relative">
+              <div className="flex flex-col justify-between gap-5 border-b border-(--border) pb-7 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--accent)">
+                    Annual Achievement
+                  </p>
 
-                <h3 className="mt-2 text-2xl font-bold text-(--foreground) sm:text-3xl">
-                  Vercel Wrapped 2026
-                </h3>
+                  <h3 className="mt-2 text-2xl font-bold text-(--foreground) sm:text-3xl">
+                    Vercel Wrapped 2026
+                  </h3>
 
-                <p className="mt-2 text-sm text-(--muted)">
-                  January 1 – November 30, 2026 (UTC)
-                </p>
+                  <p className="mt-2 text-sm text-(--muted)">
+                    January 1 – November 30, 2026 (UTC)
+                  </p>
+                </div>
+
+                <span className="w-fit rounded-full border border-(--border) bg-(--background) px-4 py-2 text-xs font-medium text-(--accent)">
+                  2026 Highlights
+                </span>
               </div>
 
-              <span className="w-fit rounded-full border border-(--border) bg-(--background) px-4 py-2 text-xs font-medium text-(--accent)">
-                2026 Highlights
-              </span>
-            </div>
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                {achievements.map((achievement, index) => (
+                  <motion.div
+                    key={achievement.label}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.4,
+                      delay: shouldReduceMotion ? 0 : index * 0.06,
+                    }}
+                    viewport={{ once: true }}
+                    className="rounded-2xl border border-(--border) bg-(--background) p-4 transition-colors duration-300 hover:border-(--accent)/50 sm:p-5"
+                  >
+                    <p className="text-xl font-bold tracking-tight text-(--foreground) sm:text-2xl">
+                      {achievement.value}
+                    </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-              {achievements.map((achievement, index) => (
-                <motion.div
-                  key={achievement.label}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: shouldReduceMotion ? 0 : 0.4,
-                    delay: shouldReduceMotion ? 0 : index * 0.06,
-                  }}
-                  viewport={{ once: true }}
-                  className="rounded-2xl border border-(--border) bg-(--background) p-4 transition-colors duration-300 hover:border-(--accent)/50 sm:p-5"
-                >
-                  <p className="text-xl font-bold tracking-tight text-(--foreground) sm:text-2xl">
-                    {achievement.value}
+                    <p className="mt-2 text-xs leading-5 text-(--muted) sm:text-sm">
+                      {achievement.label}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+
+              <p className="mt-7 text-xs leading-6 text-(--muted)">
+                A snapshot of deployment and project activity during the
+                reporting period.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* GitHub Activity */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.6 }}
+            viewport={{ once: true, amount: 0.15 }}
+            className="relative overflow-hidden rounded-3xl border border-(--border) bg-(--surface) p-6 sm:p-9 md:p-12"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-(--secondary) opacity-[0.07] blur-3xl"
+            />
+
+            <div className="relative">
+              <div className="flex flex-col justify-between gap-5 border-b border-(--border) pb-7 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--accent)">
+                    Development Activity
                   </p>
 
-                  <p className="mt-2 text-xs leading-5 text-(--muted) sm:text-sm">
-                    {achievement.label}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
+                  <h3 className="mt-2 text-2xl font-bold text-(--foreground) sm:text-3xl">
+                    GitHub Activity
+                  </h3>
 
-            <p className="mt-7 text-xs leading-6 text-(--muted)">
-              A snapshot of deployment and project activity during the reporting
-              period.
-            </p>
-          </div>
-        </motion.div>
+                  <p className="mt-2 text-sm text-(--muted)">
+                    2026 selected · Contribution activity over the last year
+                  </p>
+                </div>
+
+                <span className="w-fit rounded-full border border-(--border) bg-(--background) px-4 py-2 text-xs font-medium text-(--accent)">
+                  GitHub Highlights
+                </span>
+              </div>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <div className="flex flex-col justify-center rounded-2xl border border-(--border) bg-(--background) p-6 sm:p-8">
+                  <p className="text-sm font-medium text-(--muted)">
+                    Contributions in the last year
+                  </p>
+
+                  <p className="mt-3 text-4xl font-bold tracking-tight text-(--foreground) sm:text-5xl">
+                    531
+                  </p>
+
+                  <p className="mt-3 text-sm leading-6 text-(--muted)">
+                    A year of coding activity, project work and contributions
+                    across GitHub repositories.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-(--border) bg-(--background) p-6 sm:p-8">
+                  <p className="text-sm font-medium text-(--muted)">
+                    Featured repositories
+                  </p>
+
+                  <div className="mt-5 space-y-4">
+                    {githubRepositories.map((repository) => (
+                      <div key={repository} className="flex items-center gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 shrink-0 rounded-full bg-(--accent)"
+                        />
+                        <p className="text-sm font-semibold text-(--foreground)">
+                          {repository}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-6 border-t border-(--border) pt-5">
+                    <p className="text-sm text-(--muted)">
+                      Also contributed to{" "}
+                      <span className="font-semibold text-(--foreground)">
+                        14 other repositories
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <p className="mt-7 text-xs leading-6 text-(--muted)">
+                Based on the GitHub contribution overview screenshot with 2026
+                selected.
+              </p>
+            </div>
+          </motion.div>
+        </div>
       </div>
 
-      <div className="mx-auto mt-8 sm:mt-10 h-px max-w-6xl bg-linear-to-r from-transparent via-(--border) to-transparent" />
+      <div className="mx-auto mt-8 h-px max-w-6xl bg-linear-to-r from-transparent via-(--border) to-transparent sm:mt-10" />
     </section>
   );
 }
