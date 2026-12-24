@@ -184,7 +184,7 @@ export default function Navbar() {
             {/* Visible Resume CTA */}
             <Link
               href="/resume"
-              className={`inline-flex items-center gap-2 rounded-xl border border-(--primary) bg-(--primary) px-3 py-2 text-sm font-medium text-white shadow-md shadow-(--primary)/15 transition-all hover:brightness-110 ${focusStyles}`}
+              className={`inline-flex items-center gap-2 rounded-xl border border-(--primary) bg-(--primary) px-3 py-2 text-sm font-medium text-(--background) shadow-md shadow-(--primary)/15 transition-all hover:brightness-110 ${focusStyles}`}
             >
               <FilePdf size={17} weight="regular" aria-hidden="true" />
               Resume
