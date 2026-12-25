@@ -1,8 +1,12 @@
 # Aurora Nexus — Om Baisane
 
-**Build. Innovate. Create.**
+<p align="center">
+  <strong>BUILD. INNOVATE. CREATE.</strong>
+</p>
 
-A modern, responsive personal portfolio showcasing my work, technical skills, development journey, and projects across full-stack and AI-powered development.
+<p align="center">
+  A personal developer portfolio showcasing full-stack development, AI-powered projects, technical skills, and professional growth.
+</p>
 
 <p align="center">
   <a href="https://portfolio-nine-phi-ry8fa70ws1.vercel.app">Live Portfolio</a> ·
@@ -20,46 +24,65 @@ It brings together featured projects, technical skills, professional journey, re
 
 The portfolio is designed to be responsive, accessible, and comfortable to explore across different devices.
 
-## Features
+## ✨ Features
 
+### Portfolio Experience
 - Responsive design for mobile, tablet, and desktop.
 - Dark and light theme support.
 - Interactive navigation and command palette.
 - Animated section reveals and subtle motion effects.
+- Custom portfolio branding and favicon.
+
+### Projects & Case Studies
 - Project showcase with category filtering.
 - Dedicated dynamic project case-study pages.
-- About, Contact, and Resume pages.
+- Selected projects across full-stack and AI-powered development.
+- Individual project details and case-study information.
+
+### Personal & Professional Sections
+- About and professional journey.
+- Technical skills showcase.
+- Contact page.
+- Dedicated resume page.
 - Resume PDF access.
-- Keyboard-accessible interactions and visible focus states.
+
+### Accessibility & Performance
+- Keyboard-accessible interactions.
+- Visible focus states.
 - Reduced-motion support.
-- SEO metadata, sitemap, and robots configuration.
-- Custom favicon and portfolio branding.
 - Custom error and not-found pages.
 
-## Featured Projects
+### SEO
+- SEO metadata.
+- Sitemap and robots configuration.
 
-The portfolio showcases selected projects across full-stack development and AI-powered applications, including:
+## 🚀 Featured Projects
 
-- **DevPostify Nova** — Developer identity and portfolio platform.
-- **NeoCart Nova** — Full-stack e-commerce application.
-- **CodeSage AI** — AI-powered code review and project intelligence platform.
-- **PokeDev AI** — AI-powered debugging assistant and gamified developer learning companion.
-- **Shiv Fashion Store** — Client project for an online fashion store.
+The portfolio showcases selected projects across full-stack development and AI-powered applications.
+
+| Project | Description |
+|---|---|
+| **DevPostify Nova** | Developer identity and portfolio platform. |
+| **NeoCart Nova** | Full-stack e-commerce application. |
+| **CodeSage AI** | AI-powered code review and project intelligence platform. |
+| **PokeDev AI** | AI-powered debugging assistant and gamified developer learning companion. |
+| **Shiv Fashion Store** | Client project for an online fashion store. |
 
 Each project is presented with its relevant details and case-study information.
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-| Technology | Purpose |
+| Layer | Technologies |
 |---|---|
-| Next.js 16 | React framework and application routing |
-| React 19 | UI development |
-| TypeScript | Type safety |
-| Tailwind CSS 4 | Styling foundation |
-| Framer Motion | Animations and interactions |
-| Phosphor Icons | Interface icons |
+| Framework | Next.js 16 |
+| UI Library | React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| Animations | Framer Motion |
+| Icons | Phosphor Icons |
+| Deployment | Vercel |
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 Portfolio/
@@ -104,9 +127,11 @@ Portfolio/
 └── README.md
 ```
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
+
+Before running the project locally, make sure you have:
 
 - Node.js
 - npm
@@ -136,11 +161,9 @@ npm install
 npm run dev
 ```
 
-Open the application in your browser:
+Open http://localhost:3000 in your browser.
 
-http://localhost:3000
-
-## Available Scripts
+## ⚙️ Available Scripts
 
 | Command | Description |
 |---|---|
@@ -149,19 +172,48 @@ http://localhost:3000
 | `npm run start` | Start the production server |
 | `npm run lint` | Run ESLint |
 
-## Deployment
+## 🏗️ Production Build
+
+Create an optimized production build:
+
+```bash
+npm run build
+```
+
+Start the production server:
+
+```bash
+npm run start
+```
+
+The application runs on the configured port, normally `3000`.
+
+## 🌐 Deployment
 
 The portfolio is deployed using **Vercel**.
 
 **Production URL:**  
 https://portfolio-nine-phi-ry8fa70ws1.vercel.app
 
-## Contact
+For deployment:
+
+1. Import the GitHub repository into Vercel.
+2. Configure the project using the required build settings.
+3. Deploy the application.
+4. Verify the production website and its main routes.
+
+## 📬 Contact
 
 - **Portfolio:** https://portfolio-nine-phi-ry8fa70ws1.vercel.app
 - **GitHub:** https://github.com/OmBaisane
 - **LinkedIn:** https://www.linkedin.com/in/om-baisane
 - **Email:** ombaisane29@gmail.com
+
+## 📌 Project Status
+
+**Aurora Nexus — Personal Portfolio.**
+
+A personal portfolio presenting selected full-stack and AI-powered projects, technical skills, professional journey, resume, and contact information.
 
 ---
 
