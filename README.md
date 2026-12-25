@@ -1,4 +1,4 @@
-# Aurora Nexus — Om Baisane
+# Om Baisane
 
 <p align="center">
   <strong>BUILD. INNOVATE. CREATE.</strong>
