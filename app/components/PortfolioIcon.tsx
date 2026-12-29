@@ -3,6 +3,7 @@
 import {
   ArrowLeft,
   ArrowUpRight,
+  CheckCircle,
   EnvelopeSimple,
   GithubLogo,
   LinkedinLogo,
@@ -13,13 +14,15 @@ type PortfolioIconName =
   | "arrow-up-right"
   | "github-logo"
   | "linkedin-logo"
-  | "envelope-simple";
+  | "envelope-simple"
+  | "check-circle";
 
 type PortfolioIconProps = {
   name: PortfolioIconName;
   size?: number;
   weight?: "regular" | "bold" | "fill" | "duotone" | "light" | "thin";
   className?: string;
+  style?: React.CSSProperties;
 };
 
 export default function PortfolioIcon({
@@ -27,11 +30,13 @@ export default function PortfolioIcon({
   size = 18,
   weight = "regular",
   className,
+  style,
 }: PortfolioIconProps) {
   const props = {
     size,
     weight,
     className,
+    style,
     "aria-hidden": true as const,
   };
 
@@ -50,5 +55,8 @@ export default function PortfolioIcon({
 
     case "envelope-simple":
       return <EnvelopeSimple {...props} />;
+
+    case "check-circle":
+      return <CheckCircle {...props} />;
   }
 }
