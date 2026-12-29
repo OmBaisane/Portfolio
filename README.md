@@ -27,6 +27,7 @@ The portfolio is designed to be responsive, accessible, and comfortable to explo
 ## ✨ Features
 
 ### Portfolio Experience
+
 - Responsive design for mobile, tablet, and desktop.
 - Dark and light theme support.
 - Interactive navigation and command palette.
@@ -34,12 +35,14 @@ The portfolio is designed to be responsive, accessible, and comfortable to explo
 - Custom portfolio branding and favicon.
 
 ### Projects & Case Studies
+
 - Project showcase with category filtering.
 - Dedicated dynamic project case-study pages.
 - Selected projects across full-stack and AI-powered development.
 - Individual project details and case-study information.
 
 ### Personal & Professional Sections
+
 - About and professional journey.
 - Technical skills showcase.
 - Contact page.
@@ -47,12 +50,14 @@ The portfolio is designed to be responsive, accessible, and comfortable to explo
 - Resume PDF access.
 
 ### Accessibility & Performance
+
 - Keyboard-accessible interactions.
 - Visible focus states.
 - Reduced-motion support.
 - Custom error and not-found pages.
 
 ### SEO
+
 - SEO metadata.
 - Sitemap and robots configuration.
 
@@ -60,27 +65,27 @@ The portfolio is designed to be responsive, accessible, and comfortable to explo
 
 The portfolio showcases selected projects across full-stack development and AI-powered applications.
 
-| Project | Description |
-|---|---|
-| **DevPostify Nova** | Developer identity and portfolio platform. |
-| **NeoCart Nova** | Full-stack e-commerce application. |
-| **CodeSage AI** | AI-powered code review and project intelligence platform. |
-| **PokeDev AI** | AI-powered debugging assistant and gamified developer learning companion. |
-| **Shiv Fashion Store** | Client project for an online fashion store. |
+| Project                | Description                                                               |
+| ---------------------- | ------------------------------------------------------------------------- |
+| **DevPostify Nova**    | Developer identity and portfolio platform.                                |
+| **NeoCart Nova**       | Full-stack e-commerce application.                                        |
+| **CodeSage AI**        | AI-powered code review and project intelligence platform.                 |
+| **PokeDev AI**         | AI-powered debugging assistant and gamified developer learning companion. |
+| **Shiv Fashion Store** | Client project for an online fashion store.                               |
 
 Each project is presented with its relevant details and case-study information.
 
 ## 🛠️ Tech Stack
 
-| Layer | Technologies |
-|---|---|
-| Framework | Next.js 16 |
-| UI Library | React 19 |
-| Language | TypeScript |
-| Styling | Tailwind CSS 4 |
-| Animations | Framer Motion |
-| Icons | Phosphor Icons |
-| Deployment | Vercel |
+| Layer      | Technologies   |
+| ---------- | -------------- |
+| Framework  | Next.js 16     |
+| UI Library | React 19       |
+| Language   | TypeScript     |
+| Styling    | Tailwind CSS 4 |
+| Animations | Framer Motion  |
+| Icons      | Phosphor Icons |
+| Deployment | Vercel         |
 
 ## 📁 Project Structure
 
@@ -165,12 +170,12 @@ Open http://localhost:3000 in your browser.
 
 ## ⚙️ Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Start the production server |
-| `npm run lint` | Run ESLint |
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the development server |
+| `npm run build` | Create a production build    |
+| `npm run start` | Start the production server  |
+| `npm run lint`  | Run ESLint                   |
 
 ## 🏗️ Production Build
 

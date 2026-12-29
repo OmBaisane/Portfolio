@@ -42,46 +42,57 @@ export default function About({ variant = "preview" }: AboutProps) {
 
           <div className="relative space-y-6 text-base leading-8 text-(--muted) sm:text-lg">
             <p>
-              I&apos;m a Full-Stack JavaScript Developer focused on building
-              modern, scalable and user-friendly web applications using
-              technologies like React, Next.js, TypeScript and MongoDB.
+              I&apos;m Om Baisane, a Full-Stack & AI Developer and BCA graduate
+              from Veer Narmad South Gujarat University (VNSGU), Surat. I focus
+              on building modern web applications and exploring practical
+              AI-powered solutions.
             </p>
 
             <p>
-              My development journey has involved building projects across
-              different areas, including task management applications,
-              full-stack social platforms, e-commerce solutions and AI-powered
-              applications.
+              My hands-on development work spans responsive frontend
+              experiences, backend APIs, authentication, database integration,
+              input validation and AI integrations. I use technologies such as
+              React, Next.js, TypeScript, Node.js, Express, NestJS, MongoDB and
+              PostgreSQL across my projects.
             </p>
 
             {isFullPage ? (
               <>
                 <p>
-                  Through these projects, I&apos;ve been learning how to
-                  structure applications, work with APIs and databases, improve
-                  user experiences, and consider performance and maintainability
-                  while developing software.
+                  Through independent projects, I&apos;ve explored different
+                  application domains, including developer platforms, e-commerce
+                  systems, productivity applications and AI-powered developer
+                  tools. These projects have helped me understand how frontend
+                  interfaces, backend services, databases and external
+                  integrations work together.
                 </p>
 
                 <p>
-                  I enjoy taking an idea, breaking it into smaller problems and
-                  gradually turning it into a working application. I believe
-                  consistent learning and hands-on practice are important parts
-                  of becoming a better developer.
+                  My development approach is hands-on and learning-driven. I
+                  enjoy understanding the problem behind a feature, making
+                  technical decisions, handling edge cases and improving
+                  applications through practical implementation.
                 </p>
 
                 <p>
-                  I&apos;m currently focused on growing as a developer and
-                  preparing for professional opportunities in frontend and
-                  full-stack development, where I can contribute, learn from
-                  experienced teammates and work on real-world products.
+                  My independent projects represent my personal development
+                  work, while Shiv Fashion Store is a separate client project. I
+                  aim to present each experience accurately and transparently.
+                </p>
+
+                <p>
+                  I&apos;m currently preparing for junior-level opportunities in
+                  full-stack, frontend and backend development. I&apos;m looking
+                  forward to contributing to real-world products, learning from
+                  experienced developers and continuing to grow as a software
+                  developer.
                 </p>
               </>
             ) : (
               <p>
-                I&apos;m continuously improving my development skills through
-                hands-on projects and preparing for professional opportunities
-                in frontend and full-stack development.
+                I&apos;m continuously improving through practical projects,
+                exploring full-stack and AI application development, and
+                preparing for junior developer opportunities.
               </p>
             )}
           </div>

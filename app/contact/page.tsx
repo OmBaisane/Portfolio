@@ -59,9 +59,10 @@ export default function ContactPage() {
           </h1>
 
           <p className="mt-5 max-w-2xl leading-8 text-(--muted) sm:text-lg">
-            I&apos;m open to entry-level frontend and full-stack development
-            opportunities, internships and professional collaborations. Feel
-            free to reach out through any of the channels below.
+            I&apos;m preparing for junior-level opportunities in full-stack,
+            frontend and backend development. I&apos;m open to professional
+            opportunities, technical discussions and meaningful collaborations.
+            Feel free to reach out through any of the channels below.
           </p>
         </header>
 

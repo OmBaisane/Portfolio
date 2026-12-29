@@ -44,6 +44,107 @@ export default function Journey() {
         </Reveal>
 
         <div className="space-y-6">
+          {/* Development Experience */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {/* Independent Development */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.6 }}
+              viewport={{ once: true, amount: 0.15 }}
+              className="relative overflow-hidden rounded-3xl border border-(--border) bg-(--surface) p-6 sm:p-8"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-(--accent) opacity-[0.08] blur-3xl"
+              />
+
+              <div className="relative">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--accent)">
+                  Independent Development
+                </p>
+
+                <h3 className="mt-3 text-xl font-bold text-(--foreground) sm:text-2xl">
+                  Independent Full-Stack Developer
+                </h3>
+
+                <p className="mt-2 text-sm text-(--muted)">
+                  November 2025 – Present
+                </p>
+
+                <span className="mt-4 inline-flex rounded-full border border-(--border) bg-(--background) px-3 py-1.5 text-xs font-semibold text-(--accent)">
+                  1+ Year of Hands-on Experience
+                </span>
+
+                <p className="mt-5 text-sm leading-7 text-(--muted)">
+                  Building practical development experience through
+                  independently planned and developed full-stack web
+                  applications and AI-powered projects.
+                </p>
+
+                <p className="mt-3 text-sm leading-7 text-(--muted)">
+                  Working across frontend development, backend APIs, databases,
+                  authentication, validation, deployment and AI integrations.
+                </p>
+
+                <p className="mt-4 border-t border-(--border) pt-4 text-xs leading-6 text-(--muted)">
+                  Independent personal projects and development work. Not
+                  company employment.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* InternPe Internship */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.6,
+                delay: shouldReduceMotion ? 0 : 0.1,
+              }}
+              viewport={{ once: true, amount: 0.15 }}
+              className="relative overflow-hidden rounded-3xl border border-(--border) bg-(--surface) p-6 sm:p-8"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-(--secondary) opacity-[0.08] blur-3xl"
+              />
+
+              <div className="relative">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--accent)">
+                  Internship Experience
+                </p>
+
+                <h3 className="mt-3 text-xl font-bold text-(--foreground) sm:text-2xl">
+                  Web Development Intern
+                </h3>
+
+                <p className="mt-2 text-sm text-(--muted)">
+                  InternPe · December 2025 – February 2026
+                </p>
+
+                <span className="mt-4 inline-flex rounded-full border border-(--border) bg-(--background) px-3 py-1.5 text-xs font-semibold text-(--accent)">
+                  Internship
+                </span>
+
+                <p className="mt-5 text-sm leading-7 text-(--muted)">
+                  Completed web development internship tasks using HTML, CSS and
+                  JavaScript, building practical foundations in frontend
+                  development.
+                </p>
+
+                <p className="mt-3 text-sm leading-7 text-(--muted)">
+                  Project tasks included a To-Do App, Calculator and Rock Paper
+                  Scissors game.
+                </p>
+
+                <p className="mt-4 border-t border-(--border) pt-4 text-xs leading-6 text-(--muted)">
+                  Remote internship · Surat, Gujarat, India
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
           {/* Vercel Wrapped */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
@@ -150,7 +251,7 @@ export default function Journey() {
                   </p>
 
                   <p className="mt-3 text-4xl font-bold tracking-tight text-(--foreground) sm:text-5xl">
-                    531
+                    570
                   </p>
 
                   <p className="mt-3 text-sm leading-6 text-(--muted)">

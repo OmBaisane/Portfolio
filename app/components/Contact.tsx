@@ -37,11 +37,12 @@ export default function Contact() {
           />
 
           <p className="relative mx-auto max-w-2xl leading-8 text-(--muted) sm:text-lg">
-            I&apos;m exploring entry-level opportunities in frontend and
-            full-stack development. I&apos;m excited to contribute to real-world
-            projects, learn from experienced teams, and grow as a developer. If
-            you&apos;re hiring or would like to connect, I&apos;d be happy to
-            hear from you.
+            I&apos;m currently preparing for junior-level opportunities in
+            full-stack, frontend and backend development. I&apos;m interested in
+            contributing to real-world applications, collaborating with
+            development teams and continuing to grow as a developer. If you have
+            a suitable opportunity or would like to connect professionally,
+            I&apos;d be happy to hear from you.
           </p>
 
           <div className="relative mt-9">

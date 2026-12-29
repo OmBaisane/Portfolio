@@ -7,17 +7,42 @@ const skills = [
   {
     title: "Frontend",
     number: "01",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    items: [
+      "React.js",
+      "Next.js App Router",
+      "TypeScript",
+      "JavaScript ES6+",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+    ],
   },
   {
-    title: "Backend",
+    title: "Backend & APIs",
     number: "02",
-    items: ["Node.js", "Express.js", "MongoDB", "JWT"],
+    items: [
+      "Node.js",
+      "Express.js",
+      "NestJS",
+      "REST APIs",
+      "JWT Authentication",
+      "Zod Validation",
+    ],
   },
   {
-    title: "Tools",
+    title: "Databases",
     number: "03",
-    items: ["Git", "GitHub", "Vercel", "Cloudinary"],
+    items: ["MongoDB", "Mongoose", "PostgreSQL", "Prisma"],
+  },
+  {
+    title: "AI & Integrations",
+    number: "04",
+    items: ["Groq API", "Gemini API", "AI Integration", "Cloudinary"],
+  },
+  {
+    title: "Tools & Platforms",
+    number: "05",
+    items: ["Git", "GitHub", "Thunder Client", "VS Code", "Vercel", "Render"],
   },
 ];
 
@@ -32,16 +57,19 @@ export default function Skills() {
             <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-(--accent)">
               What I work with
             </p>
+
             <h2 className="text-3xl font-bold tracking-tight text-(--foreground) sm:text-4xl">
               Skills & Technologies
             </h2>
+
             <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-(--muted) sm:text-base">
-              Technologies and tools I use to build modern web applications.
+              Technologies and tools I&apos;ve worked with while building
+              full-stack applications and AI-powered projects.
             </p>
           </div>
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {skills.map((group, index) => (
             <motion.div
               key={group.title}
@@ -58,6 +86,7 @@ export default function Skills() {
                 <h3 className="text-xl font-semibold text-(--foreground)">
                   {group.title}
                 </h3>
+
                 <span className="font-mono text-sm text-(--accent)">
                   {group.number}
                 </span>
@@ -80,7 +109,7 @@ export default function Skills() {
         </div>
       </div>
 
-      <div className="mx-auto mt-8 sm:mt-10 h-px max-w-6xl bg-linear-to-r from-transparent via-(--border) to-transparent" />
+      <div className="mx-auto mt-8 h-px max-w-6xl bg-linear-to-r from-transparent via-(--border) to-transparent sm:mt-10" />
     </section>
   );
 }

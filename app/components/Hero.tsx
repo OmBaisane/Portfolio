@@ -90,9 +90,10 @@ export default function Hero() {
             className="mx-auto mt-6 max-w-xl text-base leading-8 sm:text-lg md:mx-0"
             style={{ color: "var(--muted)" }}
           >
-            I&apos;m a developer passionate about building modern web
-            applications and AI-powered solutions. I enjoy turning ideas into
-            useful, intuitive and reliable digital products.
+            I&apos;m a Full-Stack & AI Developer focused on building modern web
+            applications and AI-powered products. Through hands-on projects, I
+            work across frontend interfaces, backend APIs, databases and AI
+            integrations to turn ideas into practical digital experiences.
           </motion.p>
 
           <motion.div
