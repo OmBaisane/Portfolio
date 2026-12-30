@@ -46,9 +46,9 @@ export default function Hero() {
         />
       </div>
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 md:grid-cols-[1.2fr_0.8fr] md:gap-10">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
         {/* Introduction */}
-        <div className="order-2 text-center md:order-1 md:text-left">
+        <div className="order-2 text-center lg:order-1 lg:text-left">
           <motion.div
             {...reveal(0.1)}
             className="mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm"
@@ -87,7 +87,7 @@ export default function Hero() {
 
           <motion.p
             {...reveal(0.3)}
-            className="mx-auto mt-6 max-w-xl text-base leading-8 sm:text-lg md:mx-0"
+            className="mx-auto mt-6 max-w-xl text-base leading-8 sm:text-lg lg:mx-0"
             style={{ color: "var(--muted)" }}
           >
             I&apos;m a Full-Stack & AI Developer focused on building modern web
@@ -98,7 +98,7 @@ export default function Hero() {
 
           <motion.div
             {...reveal(0.4)}
-            className="mt-9 flex flex-wrap justify-center gap-4 md:justify-start"
+            className="mt-9 flex flex-wrap justify-center gap-4 lg:justify-start"
           >
             <Link
               href="#projects"
@@ -128,7 +128,7 @@ export default function Hero() {
 
           <motion.div
             {...reveal(0.5)}
-            className="mt-9 flex items-center justify-center gap-6 md:justify-start"
+            className="mt-9 flex items-center justify-center gap-6 lg:justify-start"
           >
             <a
               href="https://github.com/OmBaisane"
@@ -164,7 +164,7 @@ export default function Hero() {
             duration: shouldReduceMotion ? 0 : 0.8,
             delay: shouldReduceMotion ? 0 : 0.2,
           }}
-          className="order-1 mx-auto w-full max-w-85 md:order-2 md:max-w-105"
+          className="order-1 mx-auto w-full max-w-85 lg:order-2 lg:max-w-105"
         >
           <div
             className="relative rounded-4xl p-px"

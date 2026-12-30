@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { KeyboardEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
@@ -35,8 +35,12 @@ const pageLinks = [
 const focusStyles =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)";
 
+const activeStyles = "bg-(--surface) text-(--foreground)";
+
 export default function Navbar() {
   const router = useRouter();
+  const pathname = usePathname();
+
   const { theme, toggleTheme } = useTheme();
   const shouldReduceMotion = useReducedMotion();
 
@@ -44,6 +48,11 @@ export default function Navbar() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [activeSection, setActiveSection] = useState("home");
+
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const paletteTriggerRef = useRef<HTMLElement | null>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   const closeOverlays = useCallback(() => {
     setMenuOpen(false);
@@ -53,6 +62,11 @@ export default function Navbar() {
   }, []);
 
   const openPalette = useCallback(() => {
+    paletteTriggerRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
     setMenuOpen(false);
     setSearch("");
     setSelectedIndex(0);
@@ -82,6 +96,64 @@ export default function Navbar() {
     );
   });
 
+  // Lock background scrolling while overlays are open.
+  useEffect(() => {
+    if (!menuOpen && !paletteOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen, paletteOpen]);
+
+  // Observe the currently visible homepage section.
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sections = sectionLinks
+      .map((link) => document.getElementById(link.href.split("#")[1]))
+      .filter((section): section is HTMLElement => section !== null);
+
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visibleSections[0]) {
+          setActiveSection(visibleSections[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-20% 0px -60% 0px",
+        threshold: [0, 0.2, 0.5, 1],
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  // Command palette focus management.
+  useEffect(() => {
+    if (!paletteOpen) return;
+
+    searchInputRef.current?.focus();
+
+    return () => {
+      if (paletteTriggerRef.current?.isConnected) {
+        paletteTriggerRef.current.focus();
+      }
+    };
+  }, [paletteOpen]);
+
+  // Global keyboard shortcuts.
   useEffect(() => {
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
@@ -92,6 +164,7 @@ export default function Navbar() {
         } else {
           openPalette();
         }
+
         return;
       }
 
@@ -136,10 +209,46 @@ export default function Navbar() {
     }
   };
 
+  const handleDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") return;
+
+    const focusableElements = event.currentTarget.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+    );
+
+    if (!focusableElements.length) return;
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  };
+
   const handleSearchChange = (value: string) => {
     setSearch(value);
     setSelectedIndex(0);
   };
+
+  const isSectionActive = (href: string) => {
+    const sectionId = href.split("#")[1];
+
+    return pathname === "/" && activeSection === sectionId;
+  };
+
+  const isPageActive = (href: string) => {
+    return pathname === href;
+  };
+
+  const navLinkClass = (active: boolean) =>
+    `rounded-xl px-3 py-2 text-sm transition-colors ${
+      active ? activeStyles : "text-(--muted) hover:text-(--foreground)"
+    } ${focusStyles}`;
 
   return (
     <>
@@ -150,44 +259,50 @@ export default function Navbar() {
           duration: shouldReduceMotion ? 0 : 0.4,
           ease: "easeOut",
         }}
+        aria-label="Main navigation"
         className="fixed left-0 top-0 z-50 w-full border-b backdrop-blur-xl"
         style={{
           background: "color-mix(in srgb, var(--background) 85%, transparent)",
           borderColor: "var(--border)",
         }}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 lg:px-10">
+          {/* Brand */}
           <Link
             href="/#home"
             onClick={closeOverlays}
             aria-label="Om Baisane - Home"
-            className={`text-xl font-bold tracking-tight text-(--foreground) ${focusStyles}`}
+            className={`shrink-0 text-lg font-bold tracking-tight text-(--foreground) sm:text-xl ${focusStyles}`}
             style={{ fontFamily: "var(--font-heading)" }}
           >
             Om<span className="text-(--secondary)">Baisane</span>
           </Link>
 
           {/* Desktop navigation */}
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             {sectionLinks.slice(1).map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className={`text-sm text-(--muted) transition-colors hover:text-(--foreground) ${focusStyles}`}
+                aria-current={
+                  isSectionActive(item.href) ? "location" : undefined
+                }
+                className={navLinkClass(isSectionActive(item.href))}
               >
                 {item.label}
               </Link>
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Visible Resume CTA */}
+          {/* Actions */}
+          <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/resume"
+              aria-current={isPageActive("/resume") ? "page" : undefined}
               className={`inline-flex items-center gap-2 rounded-xl border border-(--primary) bg-(--primary) px-3 py-2 text-sm font-medium text-(--background) shadow-md shadow-(--primary)/15 transition-all hover:brightness-110 ${focusStyles}`}
             >
-              <FilePdf size={17} weight="regular" aria-hidden="true" />
-              Resume
+              <FilePdf size={17} aria-hidden="true" />
+              <span>Resume</span>
             </Link>
 
             <button
@@ -204,10 +319,13 @@ export default function Navbar() {
               </kbd>
             </button>
 
+            {/* Theme toggle */}
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              aria-label={`Switch to ${
+                theme === "dark" ? "light" : "dark"
+              } mode`}
               title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
               className={`flex h-10 w-10 items-center justify-center rounded-full border border-(--border) bg-(--surface) text-(--accent) transition-transform hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none ${focusStyles}`}
             >
@@ -218,6 +336,7 @@ export default function Navbar() {
               )}
             </button>
 
+            {/* Mobile menu toggle */}
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
@@ -225,7 +344,8 @@ export default function Navbar() {
                 menuOpen ? "Close navigation menu" : "Open navigation menu"
               }
               aria-expanded={menuOpen}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border border-(--border) bg-(--surface) text-(--foreground) md:hidden ${focusStyles}`}
+              aria-controls="mobile-navigation"
+              className={`flex h-10 w-10 items-center justify-center rounded-full border border-(--border) bg-(--surface) text-(--foreground) lg:hidden ${focusStyles}`}
             >
               {menuOpen ? (
                 <X size={21} aria-hidden="true" />
@@ -238,14 +358,25 @@ export default function Navbar() {
 
         {/* Mobile navigation */}
         {menuOpen && (
-          <div className="border-t border-(--border) bg-(--background) px-6 py-4 md:hidden">
+          <div
+            id="mobile-navigation"
+            ref={mobileMenuRef}
+            className="max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-t border-(--border) bg-(--background) px-4 py-4 sm:px-6 lg:hidden"
+          >
             <div className="mx-auto flex max-w-7xl flex-col gap-1">
+              <p className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-(--muted)">
+                Navigation
+              </p>
+
               {sectionLinks.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={closeOverlays}
-                  className={`rounded-xl px-4 py-3 text-sm text-(--muted) transition-colors hover:bg-(--surface) hover:text-(--foreground) ${focusStyles}`}
+                  aria-current={
+                    isSectionActive(item.href) ? "location" : undefined
+                  }
+                  className={navLinkClass(isSectionActive(item.href))}
                 >
                   {item.label}
                 </Link>
@@ -262,7 +393,8 @@ export default function Navbar() {
                   key={item.label}
                   href={item.href}
                   onClick={closeOverlays}
-                  className={`rounded-xl px-4 py-3 text-sm text-(--muted) transition-colors hover:bg-(--surface) hover:text-(--foreground) ${focusStyles}`}
+                  aria-current={isPageActive(item.href) ? "page" : undefined}
+                  className={navLinkClass(isPageActive(item.href))}
                 >
                   {item.label}
                 </Link>
@@ -271,9 +403,10 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={openPalette}
-                className={`mt-2 rounded-xl border border-(--border) px-4 py-3 text-left text-sm text-(--accent) ${focusStyles}`}
+                className={`mt-2 flex items-center gap-3 rounded-xl border border-(--border) px-4 py-3 text-left text-sm text-(--accent) transition-colors hover:bg-(--surface) ${focusStyles}`}
               >
-                Open Command Palette · Ctrl K
+                <MagnifyingGlass size={18} aria-hidden="true" />
+                Open Command Palette
               </button>
             </div>
           </div>
@@ -283,7 +416,7 @@ export default function Navbar() {
       {/* Command Palette */}
       {paletteOpen && (
         <div
-          className="fixed inset-0 z-60 flex items-start justify-center bg-black/60 px-4 pt-[15vh] backdrop-blur-sm"
+          className="fixed inset-0 z-60 flex items-start justify-center overflow-y-auto bg-black/60 px-4 py-[12vh] backdrop-blur-sm sm:py-[15vh]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               closeOverlays();
@@ -294,6 +427,7 @@ export default function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="command-palette-title"
+            onKeyDown={handleDialogKeyDown}
             className="w-full max-w-lg overflow-hidden rounded-2xl border border-(--border) bg-(--surface) shadow-2xl"
           >
             <div className="border-b border-(--border) p-4">
@@ -305,7 +439,7 @@ export default function Navbar() {
               </h2>
 
               <input
-                autoFocus
+                ref={searchInputRef}
                 type="text"
                 value={search}
                 onChange={(event) => handleSearchChange(event.target.value)}
@@ -318,13 +452,13 @@ export default function Navbar() {
                     ? `command-result-${selectedIndex}`
                     : undefined
                 }
-                className="w-full rounded-xl border border-(--border) bg-(--background) px-4 py-3 text-sm text-(--foreground) outline-none placeholder:text-(--muted) focus:border-(--accent)"
+                className="w-full rounded-xl border border-(--border) bg-(--background) px-4 py-3 text-sm text-(--foreground) outline-none placeholder:text-(--muted) focus:border-(--accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
               />
             </div>
 
             <div
               id="command-palette-results"
-              className="max-h-80 overflow-y-auto p-2"
+              className="max-h-80 overflow-y-auto overscroll-contain p-2"
             >
               {filteredLinks.length > 0 ? (
                 filteredLinks.map((link, index) => (
@@ -342,6 +476,7 @@ export default function Navbar() {
                     } ${focusStyles}`}
                   >
                     <span>{link.searchLabel}</span>
+
                     <span className="float-right text-xs text-(--muted)">
                       {link.type}
                       <ArrowUpRight

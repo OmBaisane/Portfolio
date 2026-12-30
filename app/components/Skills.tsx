@@ -80,10 +80,12 @@ export default function Skills() {
                 delay: shouldReduceMotion ? 0 : index * 0.1,
               }}
               viewport={{ once: true, amount: 0.2 }}
-              className="group rounded-2xl border border-(--border) bg-(--surface) p-7 transition-colors duration-300 hover:border-(--accent)/50"
+              className={`group rounded-2xl border border-(--border) bg-(--surface) p-6 transition-colors duration-300 hover:border-(--accent)/50 motion-reduce:transition-none sm:p-7 ${
+                shouldReduceMotion ? "" : "motion-safe:hover:-translate-y-1"
+              }`}
             >
-              <div className="mb-7 flex items-center justify-between">
-                <h3 className="text-xl font-semibold text-(--foreground)">
+              <div className="mb-7 flex items-center justify-between gap-3">
+                <h3 className="text-lg font-semibold text-(--foreground) sm:text-xl">
                   {group.title}
                 </h3>
 
@@ -96,14 +98,14 @@ export default function Skills() {
                 {group.items.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full border border-(--border) bg-(--background) px-3.5 py-2 text-sm text-(--muted) transition-colors duration-200 hover:border-(--accent)/60 hover:text-(--foreground)"
+                    className="rounded-full border border-(--border) bg-(--background) px-3.5 py-2 text-sm text-(--muted) transition-colors duration-200 hover:border-(--accent)/60 hover:text-(--foreground) motion-reduce:transition-none"
                   >
                     {skill}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-8 h-px w-full bg-(--border) transition-colors duration-300 group-hover:bg-(--accent)/40" />
+              <div className="mt-8 h-px w-full bg-(--border) transition-colors duration-300 group-hover:bg-(--accent)/40 motion-reduce:transition-none" />
             </motion.div>
           ))}
         </div>

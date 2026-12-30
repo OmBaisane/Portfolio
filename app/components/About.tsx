@@ -14,10 +14,10 @@ export default function About({ variant = "preview" }: AboutProps) {
   const isFullPage = variant === "full";
 
   return (
-    <section id="about" className="px-6 py-16 sm:py-20">
+    <section id="about" className="px-5 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-5xl">
         <Reveal>
-          <div className="mb-12 text-center">
+          <div className="mb-10 text-center sm:mb-12">
             <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-(--accent)">
               {isFullPage ? "My Journey" : "A little about me"}
             </p>
@@ -33,14 +33,14 @@ export default function About({ variant = "preview" }: AboutProps) {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.6 }}
           viewport={{ once: true, amount: 0.2 }}
-          className="relative overflow-hidden rounded-3xl border border-(--border) bg-(--surface) p-7 sm:p-10 md:p-12"
+          className="relative overflow-hidden rounded-3xl border border-(--border) bg-(--surface) p-6 sm:p-10 md:p-12"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-(--accent) opacity-[0.07] blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-(--accent) opacity-[0.07] blur-3xl"
           />
 
-          <div className="relative space-y-6 text-base leading-8 text-(--muted) sm:text-lg">
+          <div className="relative mx-auto max-w-4xl space-y-5 text-[15px] leading-8 text-(--muted) sm:space-y-6 sm:text-lg">
             <p>
               I&apos;m Om Baisane, a Full-Stack & AI Developer and BCA graduate
               from Veer Narmad South Gujarat University (VNSGU), Surat. I focus
@@ -97,9 +97,9 @@ export default function About({ variant = "preview" }: AboutProps) {
             )}
           </div>
 
-          <div className="relative mt-9 h-px w-full bg-(--border)" />
+          <div className="relative mt-8 h-px w-full bg-(--border) sm:mt-9" />
 
-          <div className="relative mt-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="relative mt-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <p className="text-sm font-medium text-(--accent)">
               Build. Innovate. Create.
             </p>
@@ -107,7 +107,7 @@ export default function About({ variant = "preview" }: AboutProps) {
             {!isFullPage && (
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-(--accent) transition-colors hover:text-(--primary) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-(--accent) transition-colors hover:text-(--primary) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent) motion-reduce:transition-none"
               >
                 Read More About Me
                 <ArrowUpRight size={17} weight="regular" aria-hidden="true" />

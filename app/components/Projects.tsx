@@ -42,7 +42,6 @@ const projects: Project[] = [
     category: "featured",
     slug: "devpostify-nova",
   },
-
   {
     title: "NeoCart Nova",
     desc: "A full-stack e-commerce platform with a responsive storefront, secure authentication, persistent shopping cart, transaction-based checkout, order management, product reviews, and a dedicated admin portal.",
@@ -61,7 +60,6 @@ const projects: Project[] = [
     category: "featured",
     slug: "neocart-nova",
   },
-
   {
     title: "CodeSage AI",
     slug: "codesage-ai",
@@ -80,7 +78,6 @@ const projects: Project[] = [
     live: "https://code-sage-ai-psi.vercel.app",
     github: "https://github.com/OmBaisane/CodeSage-AI",
   },
-
   {
     title: "PokeDev AI",
     slug: "pokedev-ai",
@@ -99,7 +96,6 @@ const projects: Project[] = [
     live: "https://poke-dev-ai.vercel.app",
     github: "https://github.com/OmBaisane/PokeDev-AI",
   },
-
   {
     title: "Shiv Fashion Store",
     category: "client",
@@ -115,7 +111,6 @@ const projects: Project[] = [
     live: "https://shiv-fashion-store.vercel.app/",
     github: "https://github.com/OmBaisane/shiv-fashion-store",
   },
-
   {
     title: "TaskZen",
     category: "supporting",
@@ -254,7 +249,7 @@ export default function Projects() {
                     </div>
                   </Reveal>
 
-                  <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
                     {sectionProjects.map((project, index) => (
                       <motion.article
                         key={project.title}
@@ -283,7 +278,7 @@ export default function Projects() {
                             alt={`${project.title} project preview`}
                             width={1440}
                             height={900}
-                            sizes="(max-width: 768px) calc(100vw - 3rem), (max-width: 1152px) calc(50vw - 1rem), 552px"
+                            sizes="(max-width: 1023px) calc(100vw - 3rem), (max-width: 1152px) calc(50vw - 1rem), 552px"
                             className="aspect-16/10 w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
                           />
 

@@ -40,16 +40,16 @@ const contactMethods = [
 export default function ContactPage() {
   return (
     <main className="min-h-screen px-5 pb-20 pt-32 sm:px-8">
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-6xl">
         <Link
           href="/"
-          className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-(--muted) transition-colors hover:text-(--accent) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+          className="mb-10 inline-flex items-center gap-2 rounded-sm text-sm font-medium text-(--muted) transition-colors hover:text-(--accent) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
         >
           <PortfolioIcon name="arrow-left" size={17} />
           Back to Portfolio
         </Link>
 
-        <header className="mb-12">
+        <header className="mb-12 max-w-3xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-(--accent)">
             Contact
           </p>
@@ -58,7 +58,7 @@ export default function ContactPage() {
             Let&apos;s Start a Conversation
           </h1>
 
-          <p className="mt-5 max-w-2xl leading-8 text-(--muted) sm:text-lg">
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-(--muted) sm:text-lg sm:leading-8">
             I&apos;m preparing for junior-level opportunities in full-stack,
             frontend and backend development. I&apos;m open to professional
             opportunities, technical discussions and meaningful collaborations.
@@ -66,14 +66,17 @@ export default function ContactPage() {
           </p>
         </header>
 
-        <section aria-label="Contact methods" className="grid gap-5">
+        <section
+          aria-label="Contact methods"
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {contactMethods.map((method) => (
             <article
               key={method.title}
-              className="rounded-2xl border border-(--border) bg-(--surface) p-6 transition-colors hover:border-(--accent)"
+              className="flex min-w-0 flex-col rounded-2xl border border-(--border) bg-(--surface) p-6 transition-colors duration-200 hover:border-(--accent)"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-(--border) bg-(--background) text-(--accent)">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-(--border) bg-(--background) text-(--accent)">
                   <PortfolioIcon
                     name={method.icon}
                     size={23}
@@ -86,7 +89,7 @@ export default function ContactPage() {
                 </h2>
               </div>
 
-              <p className="mt-4 leading-7 text-(--muted)">
+              <p className="mt-5 flex-1 text-sm leading-7 text-(--muted)">
                 {method.description}
               </p>
 
@@ -94,7 +97,7 @@ export default function ContactPage() {
                 href={method.href}
                 target={method.external ? "_blank" : undefined}
                 rel={method.external ? "noopener noreferrer" : undefined}
-                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-(--accent) transition-colors hover:text-(--primary) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+                className="mt-6 inline-flex w-fit max-w-full items-center gap-2 break-all text-sm font-semibold text-(--accent) transition-colors hover:text-(--primary) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
               >
                 {method.value}
                 <PortfolioIcon name="arrow-up-right" size={16} />

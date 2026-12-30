@@ -103,6 +103,31 @@ a {
   text-decoration: none;
 }
 
+/* Themed Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) var(--surface);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
 /* Selection */
 ::selection {
   background: var(--secondary);

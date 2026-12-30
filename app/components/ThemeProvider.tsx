@@ -28,27 +28,44 @@ function getServerTheme(): Theme {
   return "dark";
 }
 
-function subscribe(callback: () => void) {
-  window.addEventListener(THEME_CHANGE_EVENT, callback);
-  window.addEventListener("storage", callback);
-
-  return () => {
-    window.removeEventListener(THEME_CHANGE_EVENT, callback);
-    window.removeEventListener("storage", callback);
-  };
-}
-
 function updateTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+}
+
+function subscribe(callback: () => void) {
+  const handleStorageChange = (event: StorageEvent) => {
+    if (event.key !== THEME_STORAGE_KEY && event.key !== null) {
+      return;
+    }
+
+    const nextTheme: Theme = event.newValue === "light" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = nextTheme;
+    callback();
+  };
+
+  window.addEventListener(THEME_CHANGE_EVENT, callback);
+  window.addEventListener("storage", handleStorageChange);
+
+  return () => {
+    window.removeEventListener(THEME_CHANGE_EVENT, callback);
+    window.removeEventListener("storage", handleStorageChange);
+  };
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-    const initialTheme: Theme = savedTheme === "light" ? "light" : "dark";
+    let initialTheme: Theme = "dark";
+
+    try {
+      initialTheme =
+        localStorage.getItem(THEME_STORAGE_KEY) === "light" ? "light" : "dark";
+    } catch {
+      // Use dark theme when localStorage is unavailable.
+    }
 
     updateTheme(initialTheme);
   }, []);
@@ -56,7 +73,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const toggleTheme = () => {
     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
 
-    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch {
+      // Theme switching should still work without localStorage.
+    }
+
     updateTheme(nextTheme);
   };
 

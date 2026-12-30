@@ -26,10 +26,10 @@ export default function Journey() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="journey" className="px-6 py-16 sm:py-20">
+    <section id="journey" className="px-5 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <div className="mb-12 text-center">
+          <div className="mb-10 text-center sm:mb-12">
             <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-(--accent)">
               Progress & Milestones
             </p>
@@ -192,9 +192,9 @@ export default function Journey() {
                       delay: shouldReduceMotion ? 0 : index * 0.06,
                     }}
                     viewport={{ once: true }}
-                    className="rounded-2xl border border-(--border) bg-(--background) p-4 transition-colors duration-300 hover:border-(--accent)/50 sm:p-5"
+                    className="min-w-0 rounded-2xl border border-(--border) bg-(--background) p-3 transition-colors duration-300 hover:border-(--accent)/50 sm:p-5"
                   >
-                    <p className="text-xl font-bold tracking-tight text-(--foreground) sm:text-2xl">
+                    <p className="whitespace-nowrap text-lg font-bold tracking-tight text-(--foreground) sm:text-2xl">
                       {achievement.value}
                     </p>
 
@@ -303,7 +303,7 @@ export default function Journey() {
                   href="https://github.com/OmBaisane"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-(--accent) transition-opacity hover:opacity-75"
+                  className="inline-flex w-fit items-center gap-2 rounded-sm text-sm font-semibold text-(--accent) transition-colors hover:text-(--primary) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent) motion-reduce:transition-none"
                 >
                   View GitHub Profile
                   <ArrowUpRight size={16} weight="bold" aria-hidden="true" />

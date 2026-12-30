@@ -1,10 +1,13 @@
 "use client";
 
+import type { CSSProperties } from "react";
+
 import {
   ArrowLeft,
   ArrowUpRight,
   CheckCircle,
   EnvelopeSimple,
+  FilePdf,
   GithubLogo,
   LinkedinLogo,
 } from "@phosphor-icons/react";
@@ -15,14 +18,15 @@ type PortfolioIconName =
   | "github-logo"
   | "linkedin-logo"
   | "envelope-simple"
-  | "check-circle";
+  | "check-circle"
+  | "file-pdf";
 
 type PortfolioIconProps = {
   name: PortfolioIconName;
   size?: number;
   weight?: "regular" | "bold" | "fill" | "duotone" | "light" | "thin";
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 };
 
 export default function PortfolioIcon({
@@ -58,5 +62,13 @@ export default function PortfolioIcon({
 
     case "check-circle":
       return <CheckCircle {...props} />;
+
+    case "file-pdf":
+      return <FilePdf {...props} />;
+
+    default: {
+      const exhaustiveCheck: never = name;
+      return exhaustiveCheck;
+    }
   }
 }

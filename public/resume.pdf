@@ -2,7 +2,7 @@
 %“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R /F3 4 0 R
+/F1 2 0 R /F2 3 0 R /F3 10 0 R /F4 11 0 R
 >>
 endobj
 2 0 obj
@@ -17,64 +17,167 @@ endobj
 endobj
 4 0 obj
 <<
-/BaseFont /ZapfDingbats /Name /F3 /Subtype /Type1 /Type /Font
+/A <<
+/S /URI /Type /Action /URI (mailto:ombaisane29@gmail.com)
+>> /Border [ 0 0 0 ] /Rect [ 120.6442 762.9033 203.977 771.5433 ] /Subtype /Link /Type /Annot
 >>
 endobj
 5 0 obj
 <<
-/Contents 9 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 8 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/A <<
+/S /URI /Type /Action /URI (https://www.linkedin.com/in/om-baisane-b96625346)
+>> /Border [ 0 0 0 ] /Rect [ 214.5034 762.9033 241.7194 771.5433 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
-/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+/A <<
+/S /URI /Type /Action /URI (https://github.com/OmBaisane)
+>> /Border [ 0 0 0 ] /Rect [ 252.2458 762.9033 274.6522 771.5433 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
-/Author (\(anonymous\)) /CreationDate (D:20260623112444+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20260623112444+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+/A <<
+/S /URI /Type /Action /URI (https://portfolio-nine-phi-ry8fa70ws1.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 285.1786 762.9033 311.5882 771.5433 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
-/Count 1 /Kids [ 5 0 R ] /Type /Pages
+/A <<
+/S /URI /Type /Action /URI (https://github.com/OmBaisane/DevPostify-Nova)
+>> /Border [ 0 0 0 ] /Rect [ 45.68504 610.8033 106.4457 620.0433 ] /Subtype /Link /Type /Annot
 >>
 endobj
 9 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1742
+/A <<
+/S /URI /Type /Action /URI (https://dev-postify-nova.vercel.app/)
+>> /Border [ 0 0 0 ] /Rect [ 276.3308 610.8033 315.2697 620.0433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+11 0 obj
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/OmBaisane/NeoCart-Nova)
+>> /Border [ 0 0 0 ] /Rect [ 45.68504 574.7033 96.59744 583.9433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://neo-cart-nova.vercel.app/)
+>> /Border [ 0 0 0 ] /Rect [ 244.2526 574.7033 283.1915 583.9433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/OmBaisane/CodeSage-AI)
+>> /Border [ 0 0 0 ] /Rect [ 45.68504 538.6033 93.17864 547.8433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://code-sage-ai-psi.vercel.app/)
+>> /Border [ 0 0 0 ] /Rect [ 282.768 538.6033 321.7069 547.8433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/OmBaisane/PokeDev-AI)
+>> /Border [ 0 0 0 ] /Rect [ 45.68504 502.5033 88.05044 511.7433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://poke-dev-ai.vercel.app/)
+>> /Border [ 0 0 0 ] /Rect [ 310.9962 502.5033 349.9351 511.7433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 12 0 R 13 0 R 14 0 R 15 0 R 
+  16 0 R 17 0 R ] /Contents 22 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 21 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+19 0 obj
+<<
+/PageMode /UseNone /Pages 21 0 R /Type /Catalog
+>>
+endobj
+20 0 obj
+<<
+/Author (Om Baisane) /CreationDate (D:20261228113259+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261228113259+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Entry-level Full-Stack Developer Resume) /Title (Om Baisane - Resume 2.0) /Trapped /False
+>>
+endobj
+21 0 obj
+<<
+/Count 1 /Kids [ 18 0 R ] /Type /Pages
+>>
+endobj
+22 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2572
 >>
 stream
-Gatm;gN)"=&:O:So[=T/+9gT2m*fuLDud46:,Z=*)5I;Qd4HRLiiW1Sm28J$@j*3KQclfSc#i]%T0B1#TS5V!r9O+X!up)k1sg?K2kZS=$2+eIp=6W&/`19LTjq68):r&4NGl#iR!,iiB7.(\KAI5AFD8YXWhtJ'D&4*LEu9>h05g[=0^);6rPeO@fFMBi%a)mOo_KC'4S<N4l9+BdB2*[f\!THkP'S1N'&n:mCU,<<LU/C[&`$A=N$p?,=8?Y+ns_gcdh[BflS;\m>7hK#),C>?Ul08+^'nq,)Y>S_e`sTsRNXVH5b=O]IriFkkcY;N8O2t*T3IpA:N]#(ZCOX.XAVfV-G3+rLjYQo/gIc<l,pB'Y84?=/Q:+ZD,AJPf/,<\NE37;17si4I4SG(\#p-PFZ5reDnjfuDeX>J0Y3Z\mAFn'#F=^a7fkVM_>reD>[oU0.'N\h.<.$t$i3"`+6$lE>f2#LBP%NWL+X2o@Ji:J1lh)Dcl1-G?lP+1.L]5;-$%,(OV^2Z(H<_4EX95=*_f*dI%X4IUKbc3>o%7-JE(&d$0:PS]EUm,,-p1ph$?FH,[k,3hYYJFXs\=\Xd$)"9G-]#HO=uG-BL(;ThXZ[gG#LI]%ou&`s@+KT[m,[l5:=-YhI*4+CY3BEdTqh08AN@&.G>.7lBnF8+lHpD1&5HU@dH.M"u_p!:FuGmd,3jce:f7EC:i.2;P9jaR!V*cPhdiXjbB8nt]064cQ'fa;E?-eE;HIT/C&e>00C%=B:KbT,G8!&Rk-2#!)V]+^Mu4jKPOE`fd+U!+FrZ+.IqT(EW'ZSFG$";GIB8b#CeLH\"16Y!n)uX[7bV]a?N\[l;q!TtRH8^o184C9:V*fH)@bhMM03P*"-$&ei:F"GU%q0!d13F)H*#+HR2a$P3k+V8SOoW.MGO.7Xk/cumPF.dKU?$Q\6C-BE4"@"EuP<_!SI`VRE@"Ct.ol'cS/?"COqQ+lQ/Mi?$43[EKDZZ5rsLAi&f%)#Ka'&enrK%la`Gt4%-+%>Z<$jlLkZt,gcPG<a,"=d9UJcpSn,=W8V&Jo(4jgJQ`T.)>bqD+!C[X$()>)L-GF;SV2l&c+Tldr`I!Nrt0em(8oD36W1Eeg(P4JcPU*(fN:8jj&Y(O(Cle%e+XH?lA]i<b4i?:k$J2R,jOocKXOV>,!2.6nTs3RiC?1;fYs\%K$]@8(&X\r[3T^@[s(\4Bd:2FsSkhmo+CK(.bfM##$29F]%c[e;2^27ab#mHMlielhZ^Bsm5K$gYMo-KYkW@#2[]-KPBb^s%-cJ7?$,%#4^nUSHW=M.3n/K_r\VoHWj_g$`V=/mqR'P/e2Z'C9uT^/2]*5BtM2S"_:S0Zmh9rhe#^7Ci=goA[gTCj&qfUo2eeD#?EG'-+7g1N$1sK`kUXK8o#M!`one'";m:Hp0dSd!fAsf2qWHYftBG>Tma:WZ+o2Wu1)GAX@(6:3!7"!KK8(b]Q'p+Ik@K'ChG_C:RR*6`[f=9@MUN,\0X/b),I561Q1XlW`.ZFfMZZFulgX`S#A'Z+c70=f!7Pp;1@%9lGNGc+$3F9@r2#hRa_VOF7L!^6Lcl/GMinBlJ+6P=mHga&qg`oTf=^UpBERgY-N#1<fGjF3BZ?>'VY]Ynn-j8q7PW6p%:8a6n\(>)-3YpZ4k!_K[QPL#H_:FP8c1MkB`952>'AKL;-<^L3b"oonu,X=@)UHLYCG?mhk*PUQR[5RDkM-0GNVHG\54_@h;V~>endstream
+Gb!#]>BAdb&q801kbfkA$[d?<`nmU>KHt)!_Sd__lrIEq(8-M$Gq>En<ThD@9?(?Fe8`cqfe'5n9ibWN?h`0X!BU2gofnE9cH#G/V#c;Wiu&\NXUX;6oZ(V%c]%P<[]MQmXgb"a3h"m5/:7sMCV$D_ScbG?\;o5Cc'"CtV"6C4e(BJmM'E^CK&K95VBH+"mVh's47Kk+rQd1s#312(R:#K.88b>2Q"tWA@7tl($FW4+9tTf+&Sl&t.G3)VisNnpO2GDL+*W'=i1g8$+5W(T&+Crg#HcDPn,8%@"a!80iLndC&+8oa)VR2`7CtoJGZ(\dEi2`%Zd8]m_kX8:SdATTeiag$J;0\o,\t7srf*k?5o_SQFD/J8iS!F:%bs;6*,+hT6C8lM28+La,Jlcab+msmj8/\Tcln<SBJ>6,>0[l+Y4Kb*9,[7VS+2U1)H"n*rruL4bq=Y"Q)>J+\dI0=_u40(pG!l(6gu19Dn?P[Y+pZPFhE\H[LKE"kiN:l3dSgMc*_B:CZEf"/_bl4X0YpQ&V7&gR]#0b3eZE5'k#ZUaBX)KOL*uSo$V[;AcuCD-Nse_>M4iM[?[TO]e7N-''(=55iMcUGo3tX7]%gMcm9-H6;s9ABeF'!4GHGQ_LTUHLj226(gcG08<SXB8i"CrTdE'I-iB7,pr[cCN:TkZE/arf$YQ1un1LL+Penro(8ZL"&!Ta"Mg+e`VL9+P(p=S;:K*S#Rj_7lm/KUS.e)Mba)c]LhLpZu5K6q`^j@?Q(,X=f.]kRkc[`tP7<@R-%F3@c9K`hu'(QcP46(UDKCG>h?^tttH=LDL6afr0&i?G=i/VJ#9q`6:d$HP[!eHG/8VfPD/4OKa)DS$,V[VX+^NY*]aVCTGb@!<2O^B-TrR`69geL;RSf)BZL,*29XQaDQ9&W9-*HN9Yk;er/nP<_$&`r;[#2G:d.77_e7Q$^_ERFHWe+#3T(jL%>5fN\8^E28Bm3_IQha3m=DS0F<b0(],40E1d;!W0r!f*&tLS6cd!3h3T[];D9eF\?'A4"5N(t^)>Fi"<aTcR5JmtBtKGOs30GTn:=eA\,SrI'W5OCcO^*3N\lq$Wt]hZ*)<L?97`p/>]i5]+OsE?A$L.coRLJg5hURJK9Kd"Ed7#=ApYOQT^p8@kgp[qSq9ropfQpP8_((qCq.nf']l"!4ek.mG6H)2>"1,Hb($\B9NiW.d7s#)mf<*-%+Gfa>R*4NL\*4EU1(;i[&h&i-_RV>Lu\=mT8!Jg;V_\^K[a#r\>uo?ek<$Q@Q'E"4r!W-\r\c5k$qV2$U@1roSGDD+"D)7AkV)i\^7?)QPJr1Zk,$An50DVMQVl^b]57?6N`>M`s?m9R]gL<ss[co<FUF\-,P>cUj;[W4AC*QdMe&Mm!L.Vg]J9Tnra$Y>K`6k!s)q@`:!Ubr1rE(goMYb`V$5tY`,%`9!ga\])`6g^#=-D])%OtJUb#F.>#Xq]')@ZD&56`VOn=bQA3E$ZGB<UXIS\tco.dd2C$]%jUQ$4!Yo`F"WMgMr68jo5]Y@hPiaiG23;<Qtl+0%%lR`6oc#67Tkdd=W:Y3%cZ<+f-tdi`)#&+Ca"!nFU9-nlLB")ERs+-3R5.:GW9D;"r<b6)T#)(**ZY_$"eq%&Okakb&t/$e\on'TE8srWSk,n/T-`;f&l8;&#-0=g-=S@Vs6NCOr-0-*\kkf92XP^j]mPUGu#:-ce>^/SnRmk+2uc4U_Q;[Db&*2RFqsj:ks.gPE6ESc"JAP@ZB`L28J(aBoH690_j:?O&A:Z5^ObOp]E3l@0i6H-/NCRN$EN_\U/<N":S@aZ3>$N6=hH$N8e'/^[O^+H`LVUKfGN%/V-bQ7/LJ(/1Z7QGJS12^)k=/2LDpEZoLBMA\OpC`I(:%mr4n%iI52(F0^c$nJ$95?[B+b.mAQ9\TTaF%kYs@_4nr+pGti^sPlYF#)[4p^9Ob]am'C""*hkY,]*S28Lj8$0EMM@Z+iRPbbR3Wk9/J0</"+CEN<!08%T%R\Wd??[Sh]6Dma*X<0mrG#hQ&8]$Ua82>C6CI<Y^[)s/i`fLbV&kMCUOJP8c$!.rS-%_QuJ1;$E"E>(#,m4(:@nsl#+!V)V\LcUC@-n&M9G\+GXa")J'9On"H+9+1@FRJF[Llq*gOrZ<kd6mq$h2V>?uJ$ghi4?0a/K#gB>#4U52)$'D*q+V"Ld(Qn]e7]B8=ZpdZDNZ<5h341:?N=p9Fhr1n:se[,1*'IsR=!c_frKo/W2Ll-s[<BcZ"TF8sNtK>1ee\3q5\2bABg\_ca7TSacV]pL'?'ujO"K'1/-N12q/AitRoWq?U4Le+aPa@sS5ON"TbG!"HdZaC/%[V\m)8o?#/I><pO0JS5H_%$R;AAUnV']%2$s')Cmhoa/Ah3h:f[f%MV85c?*f8To"K>79L;P_1Iqrd'qi^W[6miTc+>OcidX*^+&phA[[0-6%tJTW5"e^"$`J@3%)l[G![eHH.e$@E%@b`-n&5j_T:/j.<q1=)TMLAjAET.%F"8(*1ri+&C`.)09/@k9\I+aM7Pj6=k(H@5_I"SK%kbq',59*45Uk2G[AK$2lc~>endstream
 endobj
 xref
-0 10
+0 23
 0000000000 65535 f 
 0000000061 00000 n 
-0000000112 00000 n 
-0000000219 00000 n 
-0000000331 00000 n 
-0000000414 00000 n 
-0000000617 00000 n 
-0000000685 00000 n 
-0000000965 00000 n 
-0000001024 00000 n 
+0000000124 00000 n 
+0000000231 00000 n 
+0000000343 00000 n 
+0000000522 00000 n 
+0000000722 00000 n 
+0000000902 00000 n 
+0000001102 00000 n 
+0000001298 00000 n 
+0000001486 00000 n 
+0000001606 00000 n 
+0000001722 00000 n 
+0000001916 00000 n 
+0000002102 00000 n 
+0000002295 00000 n 
+0000002483 00000 n 
+0000002675 00000 n 
+0000002859 00000 n 
+0000003158 00000 n 
+0000003228 00000 n 
+0000003540 00000 n 
+0000003601 00000 n 
 trailer
 <<
 /ID 
-[<50709d19944d414f886407f963be1850><50709d19944d414f886407f963be1850>]
+[<5921a988cf2c67e642bfbbf60c61a8cd><5921a988cf2c67e642bfbbf60c61a8cd>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 7 0 R
-/Root 6 0 R
-/Size 10
+/Info 20 0 R
+/Root 19 0 R
+/Size 23
 >>
 startxref
-2857
+6265
 %%EOF
