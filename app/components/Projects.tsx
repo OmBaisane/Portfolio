@@ -120,6 +120,37 @@ const projects: Project[] = [
     live: "https://task-zen-omega.vercel.app/",
     github: "https://github.com/OmBaisane/TaskZen",
   },
+  {
+    title: "ClientBrief AI",
+    category: "supporting",
+    desc: "An AI-powered client message analyzer that transforms unstructured client messages into clear, structured project briefs and actionable insights.",
+    features: [
+      "Next.js",
+      "TypeScript",
+      "AI Integration",
+      "Message Analysis",
+      "Structured Briefs",
+    ],
+    image: "/ClientBrief-AI.png",
+    live: "https://ai-client-message-analyzer.vercel.app",
+    github: "https://github.com/OmBaisane/AI-Client-Message-Analyzer",
+  },
+  {
+    title: "Streakify API",
+    category: "supporting",
+    desc: "A backend REST API for task management and daily streak tracking, built with authentication and structured API endpoints.",
+    features: [
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "JWT Authentication",
+      "REST API",
+    ],
+    image: "/Streakify-API.svg",
+    live: "https://streakify-api.onrender.com",
+    github: "https://github.com/OmBaisane/Streakify-API",
+  },
 ];
 
 const sections = [

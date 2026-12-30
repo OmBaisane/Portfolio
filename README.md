@@ -1,225 +1,207 @@
 # Om Baisane
 
 <p align="center">
+  <strong>FULL-STACK & AI DEVELOPER</strong>
+</p>
+
+<p align="center">
   <strong>BUILD. INNOVATE. CREATE.</strong>
 </p>
 
-<p align="center">
-  A personal developer portfolio showcasing full-stack development, AI-powered projects, technical skills, and professional growth.
-</p>
+I'm Om Baisane, a Full-Stack & AI Developer passionate about building modern web applications and practical AI-powered solutions. I enjoy turning ideas into functional, user-focused products through clean code, thoughtful design, and continuous learning.
 
 <p align="center">
-  <a href="https://portfolio-nine-phi-ry8fa70ws1.vercel.app">Live Portfolio</a> ·
+  <a href="https://portfolio-nine-phi-ry8fa70ws1.vercel.app">Portfolio</a> ·
   <a href="https://github.com/OmBaisane">GitHub</a> ·
-  <a href="https://www.linkedin.com/in/om-baisane">LinkedIn</a>
+  <a href="https://www.linkedin.com/in/om-baisane-b96625346">LinkedIn</a>
 </p>
 
 ---
 
-## Overview
+## About the Portfolio
 
-**Aurora Nexus** is my personal developer portfolio, built to present my work, experience, and growth as a Full-Stack and AI Developer.
+**Aurora Nexus** is my personal developer portfolio, created to showcase my technical skills, development journey, and software projects through a modern, responsive experience.
 
-It brings together featured projects, technical skills, professional journey, resume, and contact information through a modern visual identity and interactive user experience.
+It highlights my work across frontend development, full-stack application development, backend engineering, and AI-powered applications.
 
-The portfolio is designed to be responsive, accessible, and comfortable to explore across different devices.
+## Features
 
-## ✨ Features
+- **Modern UI/UX** – Clean visual identity with a consistent design system.
+- **Responsive Design** – Optimized layouts for desktop, tablet, and mobile.
+- **Dark & Light Themes** – Theme switching for a comfortable browsing experience.
+- **Interactive Navigation** – Smooth navigation and command palette functionality.
+- **Project Showcase** – Organized project categories with dedicated case studies for selected projects.
+- **Developer Journey** – Education, experience, achievements, and learning journey.
+- **Technical Skills** – Organized overview of technologies and development tools.
+- **Resume Access** – Dedicated resume section with downloadable PDF.
+- **Motion & Interactions** – Smooth animations and transitions.
+- **SEO & Accessibility** – Metadata, semantic structure, and accessibility considerations.
 
-### Portfolio Experience
+## Projects
 
-- Responsive design for mobile, tablet, and desktop.
-- Dark and light theme support.
-- Interactive navigation and command palette.
-- Animated section reveals and subtle motion effects.
-- Custom portfolio branding and favicon.
+### Featured Projects
 
-### Projects & Case Studies
+| Project             | Description                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **DevPostify Nova** | A full-stack developer publishing platform for technical articles, professional profiles, and community engagement. |
+| **NeoCart Nova**    | A full-stack e-commerce platform with shopping, checkout, order management, and administration features.            |
+| **CodeSage AI**     | An AI-powered code review platform with project management, asynchronous analysis, and review history.              |
+| **PokeDev AI**      | An AI-powered coding assistant with debugging, coding challenges, XP progression, and gamification.                 |
 
-- Project showcase with category filtering.
-- Dedicated dynamic project case-study pages.
-- Selected projects across full-stack and AI-powered development.
-- Individual project details and case-study information.
+### Client Work
 
-### Personal & Professional Sections
+| Project                | Description                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Shiv Fashion Store** | A fashion e-commerce application with authentication, product and order management, Cloudinary uploads, and an admin dashboard. |
 
-- About and professional journey.
-- Technical skills showcase.
-- Contact page.
-- Dedicated resume page.
-- Resume PDF access.
+### Supporting Projects
 
-### Accessibility & Performance
+| Project            | Description                                                                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **TaskZen**        | A task management application focused on daily organization, CRUD operations, and filtering.                                        |
+| **ClientBrief AI** | An AI-powered client message analyzer that transforms unstructured messages into structured project briefs and actionable insights. |
+| **Streakify API**  | A backend REST API for task management and daily streak tracking, featuring authentication and structured API endpoints.            |
 
-- Keyboard-accessible interactions.
-- Visible focus states.
-- Reduced-motion support.
-- Custom error and not-found pages.
+Explore the [live portfolio](https://portfolio-nine-phi-ry8fa70ws1.vercel.app) for project demonstrations, detailed information, and selected case studies.
 
-### SEO
+## Tech Stack
 
-- SEO metadata.
-- Sitemap and robots configuration.
+### Frontend
 
-## 🚀 Featured Projects
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
 
-The portfolio showcases selected projects across full-stack development and AI-powered applications.
+### UI & Animation
 
-| Project                | Description                                                               |
-| ---------------------- | ------------------------------------------------------------------------- |
-| **DevPostify Nova**    | Developer identity and portfolio platform.                                |
-| **NeoCart Nova**       | Full-stack e-commerce application.                                        |
-| **CodeSage AI**        | AI-powered code review and project intelligence platform.                 |
-| **PokeDev AI**         | AI-powered debugging assistant and gamified developer learning companion. |
-| **Shiv Fashion Store** | Client project for an online fashion store.                               |
+- Framer Motion
+- Phosphor Icons
 
-Each project is presented with its relevant details and case-study information.
+### Backend & Database
 
-## 🛠️ Tech Stack
+- Node.js
+- Express.js
+- MongoDB
+- NestJS
+- PostgreSQL
+- Prisma
 
-| Layer      | Technologies   |
-| ---------- | -------------- |
-| Framework  | Next.js 16     |
-| UI Library | React 19       |
-| Language   | TypeScript     |
-| Styling    | Tailwind CSS 4 |
-| Animations | Framer Motion  |
-| Icons      | Phosphor Icons |
-| Deployment | Vercel         |
+### AI Development
 
-## 📁 Project Structure
+- Groq AI
+- AI API Integration
+
+### Tools & Deployment
+
+- Git
+- GitHub
+- VS Code
+- Thunder Client
+- Vercel
+
+## Project Structure
 
 ```text
 Portfolio/
 ├── app/
-│   ├── about/
-│   │   └── page.tsx
 │   ├── components/
-│   │   ├── About.tsx
-│   │   ├── Contact.tsx
-│   │   ├── Footer.tsx
-│   │   ├── Hero.tsx
-│   │   ├── Journey.tsx
-│   │   ├── Navbar.tsx
-│   │   ├── Projects.tsx
-│   │   ├── ResumeActions.tsx
-│   │   ├── Reveal.tsx
-│   │   ├── ScrollProgress.tsx
-│   │   ├── Skills.tsx
-│   │   └── ThemeProvider.tsx
-│   ├── contact/
-│   │   └── page.tsx
+│   │   ├── projects/
+│   │   └── ...
+│   ├── data/
+│   ├── types/
 │   ├── projects/
-│   │   └── [slug]/
-│   │       └── page.tsx
-│   ├── resume/
-│   │   └── page.tsx
-│   ├── error.tsx
-│   ├── global-error.tsx
-│   ├── globals.css
 │   ├── layout.tsx
-│   ├── not-found.tsx
 │   ├── page.tsx
-│   ├── robots.ts
-│   └── sitemap.ts
+│   └── globals.css
 ├── public/
 │   ├── images/
 │   ├── favicon.ico
+│   ├── og-image.jpg
 │   ├── resume.pdf
-│   └── project images
-├── AGENTS.md
+│   └── project preview assets
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
-## 🚀 Getting Started
+## Getting Started
+
+Follow these steps to run the project locally.
 
 ### Prerequisites
-
-Before running the project locally, make sure you have:
 
 - Node.js
 - npm
 - Git
 
-### 1. Clone the Repository
+### Installation
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/OmBaisane/Portfolio.git
 ```
 
-### 2. Navigate into the Project
+**2. Navigate to the project directory**
 
 ```bash
 cd Portfolio
 ```
 
-### 3. Install Dependencies
+**3. Install dependencies**
 
 ```bash
 npm install
 ```
 
-### 4. Start the Development Server
+**4. Start the development server**
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## ⚙️ Available Scripts
+## Available Scripts
 
-| Command         | Description                  |
-| --------------- | ---------------------------- |
-| `npm run dev`   | Start the development server |
-| `npm run build` | Create a production build    |
-| `npm run start` | Start the production server  |
-| `npm run lint`  | Run ESLint                   |
+| Command         | Description                            |
+| --------------- | -------------------------------------- |
+| `npm run dev`   | Starts the development server.         |
+| `npm run build` | Creates an optimized production build. |
+| `npm run start` | Starts the production server.          |
+| `npm run lint`  | Runs ESLint checks.                    |
 
-## 🏗️ Production Build
+## Quality Checks
 
-Create an optimized production build:
+The portfolio development and verification process includes:
 
-```bash
-npm run build
-```
+- TypeScript type checking
+- ESLint validation
+- Next.js production build
+- Responsive layout testing
+- Production deployment verification
 
-Start the production server:
+## Deployment
 
-```bash
-npm run start
-```
+The portfolio is deployed on **Vercel**.
 
-The application runs on the configured port, normally `3000`.
-
-## 🌐 Deployment
-
-The portfolio is deployed using **Vercel**.
-
-**Production URL:**  
+🌐 **Live Website:**
 https://portfolio-nine-phi-ry8fa70ws1.vercel.app
 
-For deployment:
+## Connect With Me
 
-1. Import the GitHub repository into Vercel.
-2. Configure the project using the required build settings.
-3. Deploy the application.
-4. Verify the production website and its main routes.
+I'm always interested in connecting with developers, learning new technologies, and exploring opportunities to build meaningful software.
 
-## 📬 Contact
-
-- **Portfolio:** https://portfolio-nine-phi-ry8fa70ws1.vercel.app
-- **GitHub:** https://github.com/OmBaisane
-- **LinkedIn:** https://www.linkedin.com/in/om-baisane
-- **Email:** ombaisane29@gmail.com
-
-## 📌 Project Status
-
-**Aurora Nexus — Personal Portfolio.**
-
-A personal portfolio presenting selected full-stack and AI-powered projects, technical skills, professional journey, resume, and contact information.
+- **GitHub:** [OmBaisane](https://github.com/OmBaisane)
+- **LinkedIn:** [Om Baisane](https://www.linkedin.com/in/om-baisane-b96625346)
+- **Portfolio:** [Aurora Nexus](https://portfolio-nine-phi-ry8fa70ws1.vercel.app)
+- **Email:** [ombaisane29@gmail.com](mailto:ombaisane29@gmail.com)
 
 ---
 
-Built with curiosity, consistency, and a passion for creating meaningful digital experiences.
+<p align="center">
+  <strong>BUILD. INNOVATE. CREATE.</strong>
+  <br />
+  Designed & developed by Om Baisane.
+</p>
