@@ -3,9 +3,33 @@ import type { Metadata } from "next";
 import PortfolioIcon from "@/app/components/PortfolioIcon";
 
 export const metadata: Metadata = {
-  title: "Contact | Om Baisane",
+  title: "Contact",
   description:
-    "Get in touch with Om Baisane for professional opportunities, collaborations and software development roles.",
+    "Contact Om Baisane for junior full-stack, frontend and backend developer opportunities, professional discussions and collaborations.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact | Om Baisane",
+    description:
+      "Contact Om Baisane for junior full-stack, frontend and backend developer opportunities, professional discussions and collaborations.",
+    url: "/contact",
+    siteName: "Om Baisane Portfolio",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        alt: "Om Baisane — Full-Stack & AI Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact | Om Baisane",
+    description:
+      "Contact Om Baisane for junior full-stack, frontend and backend developer opportunities, professional discussions and collaborations.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 const contactMethods = [
@@ -116,3 +140,4 @@ export default function ContactPage() {
     </main>
   );
 }
+

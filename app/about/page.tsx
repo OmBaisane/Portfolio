@@ -4,9 +4,33 @@ import PortfolioIcon from "../components/PortfolioIcon";
 import About from "../components/About";
 
 export const metadata: Metadata = {
-  title: "About | Om Baisane",
+  title: "About",
   description:
-    "Learn more about Om Baisane, his full-stack development journey, projects and professional goals.",
+    "Learn about Om Baisane, a Full-Stack & AI Developer, his development journey, technical skills and software projects.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About | Om Baisane",
+    description:
+      "Learn about Om Baisane, a Full-Stack & AI Developer, his development journey, technical skills and software projects.",
+    url: "/about",
+    siteName: "Om Baisane Portfolio",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        alt: "Om Baisane — Full-Stack & AI Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About | Om Baisane",
+    description:
+      "Learn about Om Baisane, a Full-Stack & AI Developer, his development journey, technical skills and software projects.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function AboutPage() {
@@ -26,3 +50,4 @@ export default function AboutPage() {
     </main>
   );
 }
+

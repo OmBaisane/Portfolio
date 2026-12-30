@@ -27,6 +27,40 @@ const jetBrainsMono = JetBrains_Mono({
 
 const siteUrl = "https://portfolio-nine-phi-ry8fa70ws1.vercel.app";
 
+const socialImage = {
+  url: "/og-image.jpg",
+  width: 1734,
+  height: 907,
+  alt: "Om Baisane — Full-Stack & AI Developer | Aurora Nexus",
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Om Baisane",
+  url: siteUrl,
+  image: `${siteUrl}/images/om-baisane-portrait.webp`,
+  jobTitle: "Full-Stack & AI Developer",
+  description:
+    "Full-Stack & AI Developer building modern web applications and AI-powered products.",
+  sameAs: [
+    "https://github.com/OmBaisane",
+    "https://www.linkedin.com/in/om-baisane-b96625346",
+  ],
+  knowsAbout: [
+    "Full-Stack Development",
+    "Frontend Development",
+    "Backend Development",
+    "AI Application Development",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "MongoDB",
+    "PostgreSQL",
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
@@ -66,12 +100,14 @@ export const metadata: Metadata = {
     siteName: "Om Baisane Portfolio",
     locale: "en_US",
     type: "website",
+    images: [socialImage],
   },
 
   twitter: {
     card: "summary_large_image",
     title: "Om Baisane | Full-Stack & AI Developer",
     description: "Build. Innovate. Create.",
+    images: [socialImage],
   },
 
   robots: {
@@ -99,6 +135,13 @@ export default function RootLayout({
           antialiased
         `}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
+          }}
+        />
+
         <ThemeProvider>
           <ScrollProgress />
           <Navbar />
@@ -109,3 +152,4 @@ export default function RootLayout({
     </html>
   );
 }
+

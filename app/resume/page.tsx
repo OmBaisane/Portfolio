@@ -3,8 +3,33 @@ import ResumeActions from "../components/ResumeActions";
 import PortfolioIcon from "../components/PortfolioIcon";
 
 export const metadata: Metadata = {
-  title: "Resume | Om Baisane",
-  description: "View or download Om Baisane's resume in PDF format.",
+  title: "Resume",
+  description:
+    "View or download Om Baisane's resume, featuring full-stack development skills, AI application projects, technical experience and education.",
+  alternates: {
+    canonical: "/resume",
+  },
+  openGraph: {
+    title: "Resume | Om Baisane",
+    description:
+      "View or download Om Baisane's resume, featuring full-stack development skills, AI application projects, technical experience and education.",
+    url: "/resume",
+    siteName: "Om Baisane Portfolio",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        alt: "Om Baisane — Full-Stack & AI Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Resume | Om Baisane",
+    description:
+      "View or download Om Baisane's resume, featuring full-stack development skills, AI application projects, technical experience and education.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function ResumePage() {
@@ -76,3 +101,4 @@ export default function ResumePage() {
     </main>
   );
 }
+
