@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import Reveal from "./Reveal";
+import { ArrowUpRight } from "@phosphor-icons/react";
+import { motion, useReducedMotion } from "framer-motion";
 
 const achievements = [
   { value: "293", label: "Deployments" },
@@ -15,9 +16,10 @@ const achievements = [
 ];
 
 const githubRepositories = [
-  "NeoCart Nova",
   "DevPostify Nova",
-  "Shiv Fashion Store",
+  "NeoCart Nova",
+  "CodeSage AI",
+  "PokeDev AI",
 ];
 
 export default function Journey() {
@@ -204,8 +206,8 @@ export default function Journey() {
               </div>
 
               <p className="mt-7 text-xs leading-6 text-(--muted)">
-                A snapshot of deployment and project activity during the
-                reporting period.
+                Official Vercel Wrapped 2026 metrics, covering the reporting
+                period shown above.
               </p>
             </div>
           </motion.div>
@@ -235,7 +237,7 @@ export default function Journey() {
                   </h3>
 
                   <p className="mt-2 text-sm text-(--muted)">
-                    2026 selected · Contribution activity over the last year
+                    2026 Annual Snapshot
                   </p>
                 </div>
 
@@ -247,7 +249,7 @@ export default function Journey() {
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 <div className="flex flex-col justify-center rounded-2xl border border-(--border) bg-(--background) p-6 sm:p-8">
                   <p className="text-sm font-medium text-(--muted)">
-                    Contributions in the last year
+                    Contributions · Current Snapshot
                   </p>
 
                   <p className="mt-3 text-4xl font-bold tracking-tight text-(--foreground) sm:text-5xl">
@@ -255,8 +257,9 @@ export default function Journey() {
                   </p>
 
                   <p className="mt-3 text-sm leading-6 text-(--muted)">
-                    A year of coding activity, project work and contributions
-                    across GitHub repositories.
+                    Contribution activity captured with 2026 selected on GitHub.
+                    The final 2026 count will be updated after the year-end
+                    snapshot.
                   </p>
                 </div>
 
@@ -272,6 +275,7 @@ export default function Journey() {
                           aria-hidden="true"
                           className="h-2 w-2 shrink-0 rounded-full bg-(--accent)"
                         />
+
                         <p className="text-sm font-semibold text-(--foreground)">
                           {repository}
                         </p>
@@ -290,10 +294,21 @@ export default function Journey() {
                 </div>
               </div>
 
-              <p className="mt-7 text-xs leading-6 text-(--muted)">
-                Based on the GitHub contribution overview screenshot with 2026
-                selected.
-              </p>
+              <div className="mt-7 flex flex-col gap-3 border-t border-(--border) pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs leading-6 text-(--muted)">
+                  Based on the GitHub contribution overview with 2026 selected.
+                </p>
+
+                <a
+                  href="https://github.com/OmBaisane"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-(--accent) transition-opacity hover:opacity-75"
+                >
+                  View GitHub Profile
+                  <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </motion.div>
         </div>

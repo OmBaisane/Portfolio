@@ -115,7 +115,7 @@ const projects: Project[] = [
     live: "https://shiv-fashion-store.vercel.app/",
     github: "https://github.com/OmBaisane/shiv-fashion-store",
   },
-  
+
   {
     title: "TaskZen",
     category: "supporting",
