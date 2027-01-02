@@ -249,17 +249,16 @@ export default function Journey() {
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 <div className="flex flex-col justify-center rounded-2xl border border-(--border) bg-(--background) p-6 sm:p-8">
                   <p className="text-sm font-medium text-(--muted)">
-                    Contributions · Current Snapshot
+                    Contributions · 2026 Final Snapshot
                   </p>
 
                   <p className="mt-3 text-4xl font-bold tracking-tight text-(--foreground) sm:text-5xl">
-                    570
+                    540
                   </p>
 
                   <p className="mt-3 text-sm leading-6 text-(--muted)">
-                    Contribution activity captured with 2026 selected on GitHub.
-                    The final 2026 count will be updated after the year-end
-                    snapshot.
+                    Final 2026 contribution total, with 2026 selected in the
+                    GitHub contribution graph.
                   </p>
                 </div>
 
@@ -287,7 +286,7 @@ export default function Journey() {
                     <p className="text-sm text-(--muted)">
                       Also contributed to{" "}
                       <span className="font-semibold text-(--foreground)">
-                        14 other repositories
+                        13 other repositories
                       </span>
                     </p>
                   </div>
